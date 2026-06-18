@@ -81,6 +81,20 @@ export function deleteCharacterData(id: string): void {
   saveRoster(loadRoster().filter((e) => e.id !== id));
 }
 
+export function clearAllCharacters(): void {
+  const keysToRemove: string[] = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const key = localStorage.key(i);
+    if (key?.startsWith(CHAR_PREFIX)) keysToRemove.push(key);
+  }
+  for (const key of keysToRemove) {
+    localStorage.removeItem(key);
+  }
+  localStorage.removeItem(ROSTER_KEY);
+  localStorage.removeItem(ACTIVE_KEY);
+  localStorage.removeItem(LEGACY_KEY);
+}
+
 export function migrateFromLegacy(): Character | null {
   const raw = localStorage.getItem(LEGACY_KEY);
   if (!raw) return null;

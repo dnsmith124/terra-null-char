@@ -9,9 +9,11 @@ export interface CharacterProps {
   applyClass: (cls: CharacterClass) => void;
 }
 
-export interface UseCharacterReturn extends CharacterProps {
+export interface UseCharacterReturn extends Omit<CharacterProps, 'character'> {
+  character: Character | null;
   roster: RosterEntry[];
   switchCharacter: (id: string) => void;
   createCharacter: () => void;
   deleteCharacter: (id: string) => void;
+  clearAll: () => void;
 }

@@ -200,6 +200,7 @@ Each character is stored independently in `localStorage`:
 - **Export**: Downloads active character as a `.terra-null.json` file
 - **Import**: Upload a `.terra-null.json` file — imports as a new roster entry with a fresh UUID
 - **New Character**: Creates a blank character added to the roster (replaces the old "Reset All")
+- **Clear All Characters**: Purges all character data from localStorage and creates a fresh blank character (requires confirmation)
 
 ## UI Design
 
@@ -225,3 +226,5 @@ This is a client-side-only character sheet tool — no accounts, no server, no d
 - **Traits System** — 38 personality traits across 3 categories (Positive/Negative/Neutral) with leveled bonus dice and Compulsion mechanic at level 5
 - **Backgrounds** — 12 backgrounds each granting a skill proficiency and narrative hook (auto-appended to notes)
 - **Species Rename** — Mantid renamed to K'thresh with automatic migration of existing characters
+- **Clear All Characters** — System menu "Clear All Characters" button with inline "PURGE ALL RECORDS?" confirmation. Wipes all characters and creates a fresh blank one
+- **First-Load Wizard** — Character Creation Wizard auto-opens when the app launches with no existing characters, guiding new users through character setup

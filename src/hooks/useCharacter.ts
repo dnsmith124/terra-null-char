@@ -9,11 +9,16 @@ import {
   getActiveId,
   setActiveId,
   deleteCharacterData,
+  clearAllCharacters,
   migrateFromLegacy,
 } from '../utils/storage';
 import { createBlankCharacter, classStartingFields } from '../utils/characterFactory';
 
-type CharacterState = { character: Character; roster: RosterEntry[] };
+type CharacterState = { character: Character | null; roster: RosterEntry[] };
+
+function emptyCharacterState(): CharacterState {
+  return { character: null, roster: [] };
+}
 
 function pruneOrphanRosterEntries(roster: RosterEntry[]): RosterEntry[] {
   const filtered = roster.filter((e) => loadCharacterById(e.id) !== null);
@@ -53,10 +58,7 @@ function initCharacterAndRoster(): CharacterState {
     }
   }
 
-  const char = createBlankCharacter();
-  saveCharacter(char);
-  setActiveId(char.id);
-  return { character: char, roster: loadRoster() };
+  return emptyCharacterState();
 }
 
 function patchRosterEntry(roster: RosterEntry[], character: Character): RosterEntry[] {
@@ -75,21 +77,23 @@ export function useCharacter(): UseCharacterReturn {
   }, []);
 
   useEffect(() => {
-    saveCharacter(character);
+    if (character) saveCharacter(character);
   }, [character]);
 
   const update = useCallback(<K extends keyof Character>(key: K, value: Character[K]) => {
     setState((prev) => {
+      if (!prev.character) return prev;
       const next = { ...prev.character, [key]: value };
-      return { character: next, roster: patchRosterEntry(prev.roster, next) };
+      return { ...prev, character: next, roster: patchRosterEntry(prev.roster, next) };
     });
   }, []);
 
   const updateNested = useCallback(
     <K extends keyof Character>(key: K, updater: (prev: Character[K]) => Character[K]) => {
       setState((prev) => {
+        if (!prev.character) return prev;
         const next = { ...prev.character, [key]: updater(prev.character[key]) };
-        return { character: next, roster: patchRosterEntry(prev.roster, next) };
+        return { ...prev, character: next, roster: patchRosterEntry(prev.roster, next) };
       });
     },
     []
@@ -97,8 +101,9 @@ export function useCharacter(): UseCharacterReturn {
 
   const patchCharacter = useCallback((patch: Partial<Character>) => {
     setState((prev) => {
+      if (!prev.character) return prev;
       const next = { ...prev.character, ...patch };
-      return { character: next, roster: patchRosterEntry(prev.roster, next) };
+      return { ...prev, character: next, roster: patchRosterEntry(prev.roster, next) };
     });
   }, []);
 
@@ -111,8 +116,9 @@ export function useCharacter(): UseCharacterReturn {
 
   const applyClass = useCallback((cls: CharacterClass) => {
     setState((prev) => {
+      if (!prev.character) return prev;
       const next = { ...prev.character, ...classStartingFields(cls) };
-      return { character: next, roster: patchRosterEntry(prev.roster, next) };
+      return { ...prev, character: next, roster: patchRosterEntry(prev.roster, next) };
     });
   }, []);
 
@@ -127,10 +133,14 @@ export function useCharacter(): UseCharacterReturn {
     createAndActivate(setState);
   }, []);
 
-  // Non-active deletes don't change character, so useEffect won't refresh roster.
+  const clearAll = useCallback(() => {
+    clearAllCharacters();
+    setState(emptyCharacterState());
+  }, []);
+
   const deleteChar = useCallback((id: string) => {
     deleteCharacterData(id);
-    if (id === character.id) {
+    if (character && id === character.id) {
       const remaining = loadRoster();
       if (remaining.length > 0) {
         const next = loadCharacterById(remaining[0].id);
@@ -140,14 +150,14 @@ export function useCharacter(): UseCharacterReturn {
           return;
         }
       }
-      createAndActivate(setState);
+      setState(emptyCharacterState());
     } else {
       refreshRoster();
     }
-  }, [character.id, refreshRoster]);
+  }, [character?.id, refreshRoster]);
 
   return {
     character, update, updateNested, patchCharacter, replaceCharacter, applyClass,
-    roster, switchCharacter, createCharacter, deleteCharacter: deleteChar,
+    roster, switchCharacter, createCharacter, deleteCharacter: deleteChar, clearAll,
   };
 }

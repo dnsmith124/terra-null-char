@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Modal } from './shared/Modal';
+import { ConfirmAction } from './shared/ConfirmAction';
 import type { RosterEntry } from '../types/character';
 
 interface CharacterRosterProps {
@@ -90,23 +91,12 @@ export function CharacterRoster({
                 )}
               </div>
               {isConfirming && (
-                <div className="flex items-center gap-2 px-2.5 pb-2 text-xs">
-                  <span className="text-crt-red">PURGE RECORD?</span>
-                  <button
-                    type="button"
-                    onClick={() => setConfirmDeleteId(null)}
-                    className="text-crt-text-dim px-1.5 py-0.5 border border-crt-border"
-                  >
-                    CANCEL
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleDelete(entry.id)}
-                    className="text-crt-red px-1.5 py-0.5 border border-crt-red active:bg-crt-red/10"
-                  >
-                    CONFIRM
-                  </button>
-                </div>
+                <ConfirmAction
+                  message="PURGE RECORD?"
+                  onCancel={() => setConfirmDeleteId(null)}
+                  onConfirm={() => handleDelete(entry.id)}
+                  className="px-2.5 pb-2"
+                />
               )}
             </div>
           );
