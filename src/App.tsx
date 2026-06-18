@@ -7,7 +7,10 @@ import { SkillsPanel } from './components/skills/SkillsPanel';
 import { AbilitiesPanel } from './components/abilities/AbilitiesPanel';
 
 function App() {
-  const charState = useCharacter();
+  const {
+    roster, switchCharacter, createCharacter, deleteCharacter,
+    ...charState
+  } = useCharacter();
 
   const renderPanel = (tab: TabId) => {
     switch (tab) {
@@ -27,7 +30,10 @@ function App() {
       renderPanel={renderPanel}
       character={charState.character}
       onImport={charState.replaceCharacter}
-      onReset={charState.resetCharacter}
+      roster={roster}
+      onSwitch={switchCharacter}
+      onCreate={createCharacter}
+      onDelete={deleteCharacter}
     />
   );
 }
