@@ -1,4 +1,4 @@
-export type Species = 'Terran' | 'Florian' | 'Simulant' | 'Mantid' | 'Keridan' | 'Saurid';
+export type Species = 'Terran' | 'Florian' | 'Simulant' | "K'thresh" | 'Keridan' | 'Saurid';
 
 export type CharacterClass =
   | 'Operative'
@@ -25,6 +25,16 @@ export type WeaponModel =
   | 'Energy Blade'
   | 'Impact Hammer'
   | 'Power Fist';
+
+export type TraitCategory = 'Positive' | 'Negative' | 'Neutral';
+
+export interface TraitInstance {
+  id: string;
+  name: string;
+  category: TraitCategory;
+  level: number;
+  description: string;
+}
 
 export type WoundSeverity = 'Superficial' | 'Serious' | 'Critical';
 
@@ -160,4 +170,7 @@ export interface Character {
 
   credits: number;
   notes: string;
+
+  traits: TraitInstance[];
+  background: string;
 }

@@ -28,8 +28,8 @@ export const SPECIES: Record<Species, SpeciesData> = {
     gritCapBonus: 0,
     autoResistances: [],
   },
-  Mantid: {
-    name: 'Mantid',
+  "K'thresh": {
+    name: "K'thresh",
     evaDie: 6,
     gritCapBonus: 0,
     autoResistances: [],
@@ -53,4 +53,4 @@ export const SPECIES: Record<Species, SpeciesData> = {
   },
 };
 
-export const SPECIES_LIST: Species[] = ['Terran', 'Florian', 'Simulant', 'Mantid', 'Keridan', 'Saurid'];
+export const SPECIES_LIST: Species[] = ['Terran', 'Florian', 'Simulant', "K'thresh", 'Keridan', 'Saurid'];
