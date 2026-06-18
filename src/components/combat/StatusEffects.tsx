@@ -36,25 +36,25 @@ export function StatusEffects({ character, update }: CharacterProps) {
     <>
       <div>
         <div className="flex items-center justify-between mb-1">
-          <span className="text-[10px] text-crt-text-dim uppercase tracking-wider">Active Effects</span>
+          <span className="text-xs text-crt-text-dim uppercase tracking-wider">Active Effects</span>
           <button
             type="button"
             onClick={() => setShowPicker(true)}
-            className="text-[10px] text-crt-amber-dim active:text-crt-amber"
+            className="text-xs text-crt-amber-dim active:text-crt-amber"
           >
             + Toggle
           </button>
         </div>
         <div className="flex flex-wrap gap-1 min-h-[24px]">
           {character.activeStatusEffects.length === 0 && (
-            <span className="text-xs text-crt-text-dim">None</span>
+            <span className="text-sm text-crt-text-dim">None</span>
           )}
           {character.activeStatusEffects.map((effect) => (
             <button
               key={effect.id}
               type="button"
               onClick={() => toggle(effect)}
-              className={`px-2 py-0.5 text-xs rounded-sm border ${
+              className={`px-2 py-0.5 text-sm rounded-sm border ${
                 effect.isPositive
                   ? 'border-crt-green-dim text-crt-green bg-crt-green/10'
                   : 'border-crt-red-dim text-crt-red bg-crt-red/10'
@@ -69,7 +69,7 @@ export function StatusEffects({ character, update }: CharacterProps) {
       <Modal open={showPicker} onClose={() => setShowPicker(false)} title="Status Effects">
         <div className="space-y-3">
           <div>
-            <h3 className="text-xs text-crt-green uppercase tracking-wider mb-2">Positive</h3>
+            <h3 className="text-sm text-crt-green uppercase tracking-wider mb-2">Positive</h3>
             <div className="flex flex-wrap gap-1">
               {STATUS_EFFECTS.filter((e) => e.isPositive).map((def) => {
                 const id = `predefined-${def.name}`;
@@ -80,7 +80,7 @@ export function StatusEffects({ character, update }: CharacterProps) {
                     key={def.name}
                     type="button"
                     onClick={() => toggle(instance)}
-                    className={`px-2 py-1 text-xs rounded-sm border ${
+                    className={`px-2 py-1 text-sm rounded-sm border ${
                       isActive
                         ? 'border-crt-green text-crt-green bg-crt-green/20'
                         : 'border-crt-border text-crt-text-dim'
@@ -95,7 +95,7 @@ export function StatusEffects({ character, update }: CharacterProps) {
           </div>
 
           <div>
-            <h3 className="text-xs text-crt-red uppercase tracking-wider mb-2">Negative</h3>
+            <h3 className="text-sm text-crt-red uppercase tracking-wider mb-2">Negative</h3>
             <div className="flex flex-wrap gap-1">
               {STATUS_EFFECTS.filter((e) => !e.isPositive).map((def) => {
                 const id = `predefined-${def.name}`;
@@ -106,7 +106,7 @@ export function StatusEffects({ character, update }: CharacterProps) {
                     key={def.name}
                     type="button"
                     onClick={() => toggle(instance)}
-                    className={`px-2 py-1 text-xs rounded-sm border ${
+                    className={`px-2 py-1 text-sm rounded-sm border ${
                       isActive
                         ? 'border-crt-red text-crt-red bg-crt-red/20'
                         : 'border-crt-border text-crt-text-dim'
@@ -121,20 +121,20 @@ export function StatusEffects({ character, update }: CharacterProps) {
           </div>
 
           <div className="border-t border-crt-border pt-3">
-            <h3 className="text-xs text-crt-amber uppercase tracking-wider mb-2">Custom Effect</h3>
+            <h3 className="text-sm text-crt-amber uppercase tracking-wider mb-2">Custom Effect</h3>
             <div className="flex gap-1">
               <input
                 type="text"
                 value={customName}
                 onChange={(e) => setCustomName(e.target.value)}
                 placeholder="Effect name..."
-                className="flex-1 bg-crt-bg border border-crt-border px-2 py-1 text-sm text-crt-text-bright placeholder:text-crt-text-dim"
+                className="flex-1 bg-crt-bg border border-crt-border px-2 py-1 text-base text-crt-text-bright placeholder:text-crt-text-dim"
                 onKeyDown={(e) => e.key === 'Enter' && addCustom()}
               />
               <select
                 value={customPositive ? 'positive' : 'negative'}
                 onChange={(e) => setCustomPositive(e.target.value === 'positive')}
-                className="bg-crt-bg border border-crt-border px-1 py-1 text-xs"
+                className="bg-crt-bg border border-crt-border px-1 py-1 text-sm"
               >
                 <option value="positive">+</option>
                 <option value="negative">-</option>
@@ -142,7 +142,7 @@ export function StatusEffects({ character, update }: CharacterProps) {
               <button
                 type="button"
                 onClick={addCustom}
-                className="px-2 py-1 text-xs text-crt-amber border border-crt-amber active:bg-crt-panel-light"
+                className="px-2 py-1 text-sm text-crt-amber border border-crt-amber active:bg-crt-panel-light"
               >
                 Add
               </button>

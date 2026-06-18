@@ -17,7 +17,7 @@ export function PipTracker({ label, current, max, onChange, color = 'amber' }: P
 
   return (
     <div className="flex items-center gap-2">
-      <span className={`text-xs uppercase tracking-wider ${colors.text} w-16 shrink-0`}>{label}</span>
+      <span className={`text-sm uppercase tracking-wider ${colors.text} w-16 shrink-0`}>{label}</span>
       <button
         type="button"
         onClick={() => onChange(Math.max(0, current - 1))}
@@ -44,7 +44,7 @@ export function PipTracker({ label, current, max, onChange, color = 'amber' }: P
       >
         +
       </button>
-      <span className={`text-xs ${colors.text} w-10 text-right`}>
+      <span className={`text-sm ${colors.text} w-10 text-right`}>
         {current}/{max}
       </span>
     </div>

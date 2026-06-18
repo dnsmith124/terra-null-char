@@ -48,9 +48,9 @@ function SkillRow({ name, attribute, attributeValue, level, onLevelChange, categ
 
   return (
     <div className="flex items-center gap-2 py-1">
-      <span className="text-xs text-crt-text flex-1 truncate">{name}</span>
+      <span className="text-sm text-crt-text flex-1 truncate">{name}</span>
       {!isWeapons && (
-        <span className="text-[10px] text-crt-text-dim bg-crt-bg px-1 rounded shrink-0">
+        <span className="text-xs text-crt-text-dim bg-crt-bg px-1 rounded shrink-0">
           {attribute} {attributeValue}
         </span>
       )}
@@ -68,12 +68,12 @@ function SkillRow({ name, attribute, attributeValue, level, onLevelChange, categ
           />
         ))}
       </div>
-      {dieTier && (
-        <span className="text-[10px] text-crt-amber-dim w-7 text-right shrink-0">{dieTier}</span>
+      {!isWeapons && (
+        <span className="text-xs text-crt-amber-dim w-7 text-right shrink-0">{dieTier}</span>
       )}
-      {!isWeapons && level > 0 && (
-        <span className="text-[10px] text-crt-text-dim w-8 text-right shrink-0">
-          {attributeValue}{dieTier}
+      {!isWeapons && (
+        <span className="text-xs text-crt-text-dim w-8 text-right shrink-0">
+          {level > 0 ? `${attributeValue}${dieTier}` : ''}
         </span>
       )}
     </div>

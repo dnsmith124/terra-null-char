@@ -25,7 +25,7 @@ export function WeaponEditor({ weapon, onChange }: WeaponEditorProps) {
       <button
         type="button"
         onClick={() => onChange(emptyWeapon())}
-        className="w-full py-2 border border-dashed border-crt-border text-crt-text-dim text-sm active:bg-crt-panel-light"
+        className="w-full py-2 border border-dashed border-crt-border text-crt-text-dim text-base active:bg-crt-panel-light"
       >
         + Equip Weapon
       </button>
@@ -67,12 +67,12 @@ export function WeaponEditor({ weapon, onChange }: WeaponEditorProps) {
           value={weapon.name}
           onChange={(e) => onChange({ ...weapon, name: e.target.value })}
           placeholder="Weapon name..."
-          className="flex-1 bg-crt-bg border border-crt-border px-2 py-1 text-sm text-crt-text-bright placeholder:text-crt-text-dim"
+          className="flex-1 bg-crt-bg border border-crt-border px-2 py-1 text-base text-crt-text-bright placeholder:text-crt-text-dim"
         />
         <button
           type="button"
           onClick={() => onChange(null)}
-          className="px-2 text-crt-red-dim text-xs border border-crt-border active:bg-crt-panel-light"
+          className="px-2 text-crt-red-dim text-sm border border-crt-border active:bg-crt-panel-light"
         >
           Unequip
         </button>
@@ -80,11 +80,11 @@ export function WeaponEditor({ weapon, onChange }: WeaponEditorProps) {
 
       <div className="grid grid-cols-2 gap-2">
         <div>
-          <label className="text-[10px] text-crt-text-dim uppercase">Model</label>
+          <label className="text-xs text-crt-text-dim uppercase">Model</label>
           <select
             value={weapon.model}
             onChange={(e) => handleModelChange(e.target.value as WeaponModel)}
-            className="w-full bg-crt-bg border border-crt-border px-2 py-1 text-sm"
+            className="w-full bg-crt-bg border border-crt-border px-2 py-1 text-base"
           >
             {WEAPON_MODELS.map((w) => (
               <option key={w.model} value={w.model}>{w.model}</option>
@@ -92,11 +92,11 @@ export function WeaponEditor({ weapon, onChange }: WeaponEditorProps) {
           </select>
         </div>
         <div>
-          <label className="text-[10px] text-crt-text-dim uppercase">Damage Type</label>
+          <label className="text-xs text-crt-text-dim uppercase">Damage Type</label>
           <select
             value={weapon.damageType}
             onChange={(e) => onChange({ ...weapon, damageType: e.target.value as DamageType })}
-            className="w-full bg-crt-bg border border-crt-border px-2 py-1 text-sm"
+            className="w-full bg-crt-bg border border-crt-border px-2 py-1 text-base"
           >
             <option value="Kinetic">Kinetic</option>
             <option value="Energy">Energy</option>
@@ -107,20 +107,20 @@ export function WeaponEditor({ weapon, onChange }: WeaponEditorProps) {
 
       <div className="grid grid-cols-3 gap-2">
         <div>
-          <label className="text-[10px] text-crt-text-dim uppercase">Dice</label>
-          <div className="bg-crt-bg border border-crt-border px-2 py-1 text-sm text-crt-amber text-center">
+          <label className="text-xs text-crt-text-dim uppercase">Dice</label>
+          <div className="bg-crt-bg border border-crt-border px-2 py-1 text-base text-crt-amber text-center">
             {weapon.diceCount}d{weapon.diceTier}
           </div>
         </div>
         <div>
-          <label className="text-[10px] text-crt-text-dim uppercase">Range</label>
-          <div className="bg-crt-bg border border-crt-border px-2 py-1 text-sm text-crt-amber text-center">
+          <label className="text-xs text-crt-text-dim uppercase">Range</label>
+          <div className="bg-crt-bg border border-crt-border px-2 py-1 text-base text-crt-amber text-center">
             {weapon.range}
           </div>
         </div>
         <div>
-          <label className="text-[10px] text-crt-text-dim uppercase">Hit On</label>
-          <div className="bg-crt-bg border border-crt-border px-2 py-1 text-sm text-crt-amber text-center">
+          <label className="text-xs text-crt-text-dim uppercase">Hit On</label>
+          <div className="bg-crt-bg border border-crt-border px-2 py-1 text-base text-crt-amber text-center">
             {weapon.damageType === 'Melee' ? '2+' : weapon.diceTier}
           </div>
         </div>
@@ -128,8 +128,8 @@ export function WeaponEditor({ weapon, onChange }: WeaponEditorProps) {
 
       <div>
         <div className="flex items-center justify-between mb-1">
-          <span className="text-[10px] text-crt-text-dim uppercase">Mods</span>
-          <button type="button" onClick={addMod} className="text-[10px] text-crt-amber-dim active:text-crt-amber">
+          <span className="text-xs text-crt-text-dim uppercase">Mods</span>
+          <button type="button" onClick={addMod} className="text-xs text-crt-amber-dim active:text-crt-amber">
             + Add Mod
           </button>
         </div>
@@ -140,16 +140,16 @@ export function WeaponEditor({ weapon, onChange }: WeaponEditorProps) {
               value={mod.name}
               onChange={(e) => updateMod(i, 'name', e.target.value)}
               placeholder="Mod name"
-              className="w-1/3 bg-crt-bg border border-crt-border px-1 py-0.5 text-xs text-crt-text-bright placeholder:text-crt-text-dim"
+              className="w-1/3 bg-crt-bg border border-crt-border px-1 py-0.5 text-sm text-crt-text-bright placeholder:text-crt-text-dim"
             />
             <input
               type="text"
               value={mod.description}
               onChange={(e) => updateMod(i, 'description', e.target.value)}
               placeholder="Effect"
-              className="flex-1 bg-crt-bg border border-crt-border px-1 py-0.5 text-xs text-crt-text placeholder:text-crt-text-dim"
+              className="flex-1 bg-crt-bg border border-crt-border px-1 py-0.5 text-sm text-crt-text placeholder:text-crt-text-dim"
             />
-            <button type="button" onClick={() => removeMod(i)} className="text-crt-red-dim text-xs px-1">
+            <button type="button" onClick={() => removeMod(i)} className="text-crt-red-dim text-sm px-1">
               &times;
             </button>
           </div>

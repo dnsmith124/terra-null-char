@@ -73,22 +73,22 @@ export function ClassAbilities({ character, update }: CharacterProps) {
       <CrtPanel title="Signature Mechanic">
         {classDef.signatureMechanic.name ? (
           <div>
-            <div className="text-sm text-crt-amber-bright crt-glow mb-1">
+            <div className="text-base text-crt-amber-bright crt-glow mb-1">
               {classDef.signatureMechanic.name}
             </div>
-            <p className="text-xs text-crt-text leading-relaxed">
+            <p className="text-sm text-crt-text leading-relaxed">
               {classDef.signatureMechanic.description}
             </p>
           </div>
         ) : (
-          <p className="text-xs text-crt-text-dim">Select a class to see its signature mechanic.</p>
+          <p className="text-sm text-crt-text-dim">Select a class to see its signature mechanic.</p>
         )}
       </CrtPanel>
 
       <CrtPanel title="Class Abilities">
         <div className="space-y-2">
           {character.abilities.length === 0 && (
-            <p className="text-xs text-crt-text-dim">No abilities added yet.</p>
+            <p className="text-sm text-crt-text-dim">No abilities added yet.</p>
           )}
           {character.abilities.map((ability) => {
             const isCustom = isCustomAbility(ability);
@@ -100,21 +100,21 @@ export function ClassAbilities({ character, update }: CharacterProps) {
               >
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
-                    <span className="text-sm text-crt-text-bright truncate">{ability.name || 'Unnamed'}</span>
-                    <span className="text-[10px] text-crt-text-dim shrink-0">
+                    <span className="text-base text-crt-text-bright truncate">{ability.name || 'Unnamed'}</span>
+                    <span className="text-xs text-crt-text-dim shrink-0">
                       {ability.isStarting ? 'Starting' : `Lv ${ability.level}`}
                     </span>
                   </div>
-                  <p className="text-xs text-crt-text mt-0.5">{ability.description}</p>
+                  <p className="text-sm text-crt-text mt-0.5">{ability.description}</p>
                 </div>
                 <div className="flex gap-1 shrink-0">
                   {isCustom && (
-                    <button type="button" onClick={() => startEditCustom(ability)} className="text-[10px] text-crt-amber-dim px-1">
+                    <button type="button" onClick={() => startEditCustom(ability)} className="text-xs text-crt-amber-dim px-1">
                       Edit
                     </button>
                   )}
                   {!isFixed && (
-                    <button type="button" onClick={() => removeAbility(ability.id)} className="text-[10px] text-crt-red-dim px-1">
+                    <button type="button" onClick={() => removeAbility(ability.id)} className="text-xs text-crt-red-dim px-1">
                       &times;
                     </button>
                   )}
@@ -125,7 +125,7 @@ export function ClassAbilities({ character, update }: CharacterProps) {
           <button
             type="button"
             onClick={() => setShowPicker(true)}
-            className="w-full py-2 border border-dashed border-crt-border text-crt-text-dim text-sm active:bg-crt-panel-light"
+            className="w-full py-2 border border-dashed border-crt-border text-crt-text-dim text-base active:bg-crt-panel-light"
           >
             + Add Ability
           </button>
@@ -211,7 +211,7 @@ function AbilityPicker({
 
         return (
           <div key={section.label}>
-            <div className="text-[10px] text-crt-text-dim uppercase tracking-wider mb-1.5">
+            <div className="text-xs text-crt-text-dim uppercase tracking-wider mb-1.5">
               {section.label}
             </div>
             <div className="space-y-1.5">
@@ -244,11 +244,11 @@ function AbilityPicker({
                     }`}
                   >
                     <div className="flex items-center gap-2">
-                      <span className={`text-sm ${isSelected ? 'text-crt-amber' : disabled ? 'text-crt-text-dim' : 'text-crt-text-bright'}`}>
+                      <span className={`text-base ${isSelected ? 'text-crt-amber' : disabled ? 'text-crt-text-dim' : 'text-crt-text-bright'}`}>
                         {isSelected ? '✓ ' : ''}{def.name}
                       </span>
                     </div>
-                    <p className="text-xs text-crt-text-dim mt-0.5">{def.description}</p>
+                    <p className="text-sm text-crt-text-dim mt-0.5">{def.description}</p>
                   </button>
                 );
               })}
@@ -258,13 +258,13 @@ function AbilityPicker({
       })}
 
       {sections.length === 0 && (
-        <p className="text-xs text-crt-text-dim">No additional abilities available at your current level.</p>
+        <p className="text-sm text-crt-text-dim">No additional abilities available at your current level.</p>
       )}
 
       <button
         type="button"
         onClick={onCustom}
-        className="w-full py-2 border border-dashed border-crt-border text-crt-text-dim text-sm active:bg-crt-panel-light"
+        className="w-full py-2 border border-dashed border-crt-border text-crt-text-dim text-base active:bg-crt-panel-light"
       >
         + Custom Ability
       </button>
@@ -290,17 +290,17 @@ function AbilityForm({
         value={form.name}
         onChange={(e) => setForm({ ...form, name: e.target.value })}
         placeholder="Ability name..."
-        className="w-full bg-crt-bg border border-crt-border px-2 py-1.5 text-sm text-crt-text-bright placeholder:text-crt-text-dim"
+        className="w-full bg-crt-bg border border-crt-border px-2 py-1.5 text-base text-crt-text-bright placeholder:text-crt-text-dim"
       />
       <textarea
         value={form.description}
         onChange={(e) => setForm({ ...form, description: e.target.value })}
         placeholder="Description..."
         rows={4}
-        className="w-full bg-crt-bg border border-crt-border px-2 py-1.5 text-sm text-crt-text resize-none placeholder:text-crt-text-dim"
+        className="w-full bg-crt-bg border border-crt-border px-2 py-1.5 text-base text-crt-text resize-none placeholder:text-crt-text-dim"
       />
       <div className="flex items-center gap-3">
-        <label className="flex items-center gap-1.5 text-xs text-crt-text">
+        <label className="flex items-center gap-1.5 text-sm text-crt-text">
           <input
             type="checkbox"
             checked={form.isStarting}
@@ -311,11 +311,11 @@ function AbilityForm({
         </label>
         {!form.isStarting && (
           <div className="flex items-center gap-1.5">
-            <span className="text-xs text-crt-text-dim">Level:</span>
+            <span className="text-sm text-crt-text-dim">Level:</span>
             <select
               value={form.level}
               onChange={(e) => setForm({ ...form, level: parseInt(e.target.value) })}
-              className="bg-crt-bg border border-crt-border px-1 py-0.5 text-sm"
+              className="bg-crt-bg border border-crt-border px-1 py-0.5 text-base"
             >
               {[2, 3, 4, 5].map((l) => (
                 <option key={l} value={l}>{l}</option>
@@ -325,10 +325,10 @@ function AbilityForm({
         )}
       </div>
       <div className="flex gap-2 justify-end">
-        <button type="button" onClick={onCancel} className="px-3 py-1.5 text-xs text-crt-text-dim border border-crt-border">
+        <button type="button" onClick={onCancel} className="px-3 py-1.5 text-sm text-crt-text-dim border border-crt-border">
           Cancel
         </button>
-        <button type="button" onClick={() => onSave(form)} className="px-3 py-1.5 text-xs text-crt-amber border border-crt-amber">
+        <button type="button" onClick={() => onSave(form)} className="px-3 py-1.5 text-sm text-crt-amber border border-crt-amber">
           Save
         </button>
       </div>

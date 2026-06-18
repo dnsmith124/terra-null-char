@@ -35,7 +35,7 @@ function JumpsuitSection({ jumpsuit, onChange }: { jumpsuit: Jumpsuit | null; on
       <button
         type="button"
         onClick={() => onChange({ name: '', quality: 'Standard', mods: [{ name: '', description: '' }], customEffect: '', evaBonus: 0 })}
-        className="w-full py-2 border border-dashed border-crt-border text-crt-text-dim text-sm"
+        className="w-full py-2 border border-dashed border-crt-border text-crt-text-dim text-base"
       >
         + Equip Jumpsuit
       </button>
@@ -60,8 +60,8 @@ function JumpsuitSection({ jumpsuit, onChange }: { jumpsuit: Jumpsuit | null; on
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between">
-        <span className="text-xs text-crt-amber uppercase">Jumpsuit</span>
-        <button type="button" onClick={() => onChange(null)} className="text-[10px] text-crt-red-dim">
+        <span className="text-sm text-crt-amber uppercase">Jumpsuit</span>
+        <button type="button" onClick={() => onChange(null)} className="text-xs text-crt-red-dim">
           Unequip
         </button>
       </div>
@@ -70,15 +70,15 @@ function JumpsuitSection({ jumpsuit, onChange }: { jumpsuit: Jumpsuit | null; on
         value={jumpsuit.name}
         onChange={(e) => onChange({ ...jumpsuit, name: e.target.value })}
         placeholder="Jumpsuit name..."
-        className="w-full bg-crt-bg border border-crt-border px-2 py-1 text-sm text-crt-text-bright placeholder:text-crt-text-dim"
+        className="w-full bg-crt-bg border border-crt-border px-2 py-1 text-base text-crt-text-bright placeholder:text-crt-text-dim"
       />
       <div className="grid grid-cols-2 gap-2">
         <div>
-          <label className="text-[10px] text-crt-text-dim uppercase">Quality</label>
+          <label className="text-xs text-crt-text-dim uppercase">Quality</label>
           <select
             value={jumpsuit.quality}
             onChange={(e) => handleQualityChange(e.target.value as JumpsuitQuality)}
-            className="w-full bg-crt-bg border border-crt-border px-2 py-1 text-sm"
+            className="w-full bg-crt-bg border border-crt-border px-2 py-1 text-base"
           >
             <option value="Poor">Poor (0 mods)</option>
             <option value="Standard">Standard (1 mod)</option>
@@ -87,12 +87,12 @@ function JumpsuitSection({ jumpsuit, onChange }: { jumpsuit: Jumpsuit | null; on
           </select>
         </div>
         <div>
-          <label className="text-[10px] text-crt-text-dim uppercase">EVA Bonus</label>
+          <label className="text-xs text-crt-text-dim uppercase">EVA Bonus</label>
           <input
             type="number"
             value={jumpsuit.evaBonus}
             onChange={(e) => onChange({ ...jumpsuit, evaBonus: parseInt(e.target.value) || 0 })}
-            className="w-full bg-crt-bg border border-crt-border px-2 py-1 text-sm text-center text-crt-amber"
+            className="w-full bg-crt-bg border border-crt-border px-2 py-1 text-base text-center text-crt-amber"
           />
         </div>
       </div>
@@ -101,11 +101,11 @@ function JumpsuitSection({ jumpsuit, onChange }: { jumpsuit: Jumpsuit | null; on
         onChange={(e) => onChange({ ...jumpsuit, customEffect: e.target.value })}
         placeholder="Suit effect..."
         rows={2}
-        className="w-full bg-crt-bg border border-crt-border px-2 py-1 text-xs text-crt-text resize-none placeholder:text-crt-text-dim"
+        className="w-full bg-crt-bg border border-crt-border px-2 py-1 text-sm text-crt-text resize-none placeholder:text-crt-text-dim"
       />
       {maxMods > 0 && (
         <div>
-          <span className="text-[10px] text-crt-text-dim uppercase">Mods ({jumpsuit.mods.length}/{maxMods})</span>
+          <span className="text-xs text-crt-text-dim uppercase">Mods ({jumpsuit.mods.length}/{maxMods})</span>
           {jumpsuit.mods.map((mod, i) => (
             <div key={i} className="flex gap-1 mt-1">
               <input
@@ -113,14 +113,14 @@ function JumpsuitSection({ jumpsuit, onChange }: { jumpsuit: Jumpsuit | null; on
                 value={mod.name}
                 onChange={(e) => updateMod(i, 'name', e.target.value)}
                 placeholder="Mod"
-                className="w-1/3 bg-crt-bg border border-crt-border px-1 py-0.5 text-xs text-crt-text-bright placeholder:text-crt-text-dim"
+                className="w-1/3 bg-crt-bg border border-crt-border px-1 py-0.5 text-sm text-crt-text-bright placeholder:text-crt-text-dim"
               />
               <input
                 type="text"
                 value={mod.description}
                 onChange={(e) => updateMod(i, 'description', e.target.value)}
                 placeholder="Effect"
-                className="flex-1 bg-crt-bg border border-crt-border px-1 py-0.5 text-xs text-crt-text placeholder:text-crt-text-dim"
+                className="flex-1 bg-crt-bg border border-crt-border px-1 py-0.5 text-sm text-crt-text placeholder:text-crt-text-dim"
               />
             </div>
           ))}
@@ -136,7 +136,7 @@ function HelmetSection({ helmet, onChange }: { helmet: Helmet | null; onChange: 
       <button
         type="button"
         onClick={() => onChange({ name: '', quality: 'Standard', mods: [{ name: '', description: '' }] })}
-        className="w-full py-2 border border-dashed border-crt-border text-crt-text-dim text-sm"
+        className="w-full py-2 border border-dashed border-crt-border text-crt-text-dim text-base"
       >
         + Equip Helmet
       </button>
@@ -161,8 +161,8 @@ function HelmetSection({ helmet, onChange }: { helmet: Helmet | null; onChange: 
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between">
-        <span className="text-xs text-crt-amber uppercase">Helmet</span>
-        <button type="button" onClick={() => onChange(null)} className="text-[10px] text-crt-red-dim">
+        <span className="text-sm text-crt-amber uppercase">Helmet</span>
+        <button type="button" onClick={() => onChange(null)} className="text-xs text-crt-red-dim">
           Unequip
         </button>
       </div>
@@ -171,14 +171,14 @@ function HelmetSection({ helmet, onChange }: { helmet: Helmet | null; onChange: 
         value={helmet.name}
         onChange={(e) => onChange({ ...helmet, name: e.target.value })}
         placeholder="Helmet name..."
-        className="w-full bg-crt-bg border border-crt-border px-2 py-1 text-sm text-crt-text-bright placeholder:text-crt-text-dim"
+        className="w-full bg-crt-bg border border-crt-border px-2 py-1 text-base text-crt-text-bright placeholder:text-crt-text-dim"
       />
       <div>
-        <label className="text-[10px] text-crt-text-dim uppercase">Quality</label>
+        <label className="text-xs text-crt-text-dim uppercase">Quality</label>
         <select
           value={helmet.quality}
           onChange={(e) => handleQualityChange(e.target.value as HelmetQuality)}
-          className="w-full bg-crt-bg border border-crt-border px-2 py-1 text-sm"
+          className="w-full bg-crt-bg border border-crt-border px-2 py-1 text-base"
         >
           <option value="Standard">Standard (1 mod)</option>
           <option value="Prototype">Prototype (2 mods)</option>
@@ -186,7 +186,7 @@ function HelmetSection({ helmet, onChange }: { helmet: Helmet | null; onChange: 
       </div>
       {maxMods > 0 && (
         <div>
-          <span className="text-[10px] text-crt-text-dim uppercase">Mods ({helmet.mods.length}/{maxMods})</span>
+          <span className="text-xs text-crt-text-dim uppercase">Mods ({helmet.mods.length}/{maxMods})</span>
           {helmet.mods.map((mod, i) => (
             <div key={i} className="flex gap-1 mt-1">
               <input
@@ -194,14 +194,14 @@ function HelmetSection({ helmet, onChange }: { helmet: Helmet | null; onChange: 
                 value={mod.name}
                 onChange={(e) => updateMod(i, 'name', e.target.value)}
                 placeholder="Mod"
-                className="w-1/3 bg-crt-bg border border-crt-border px-1 py-0.5 text-xs text-crt-text-bright placeholder:text-crt-text-dim"
+                className="w-1/3 bg-crt-bg border border-crt-border px-1 py-0.5 text-sm text-crt-text-bright placeholder:text-crt-text-dim"
               />
               <input
                 type="text"
                 value={mod.description}
                 onChange={(e) => updateMod(i, 'description', e.target.value)}
                 placeholder="Effect"
-                className="flex-1 bg-crt-bg border border-crt-border px-1 py-0.5 text-xs text-crt-text placeholder:text-crt-text-dim"
+                className="flex-1 bg-crt-bg border border-crt-border px-1 py-0.5 text-sm text-crt-text placeholder:text-crt-text-dim"
               />
             </div>
           ))}

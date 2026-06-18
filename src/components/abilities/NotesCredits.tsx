@@ -6,12 +6,12 @@ export function NotesCredits({ character, update }: CharacterProps) {
     <>
       <CrtPanel title="Credits">
         <div className="flex items-center gap-2">
-          <span className="text-sm text-crt-amber-bright crt-glow">&#x00A4;</span>
+          <span className="text-base text-crt-amber-bright crt-glow">&#x00A4;</span>
           <input
             type="number"
             value={character.credits}
             onChange={(e) => update('credits', parseInt(e.target.value) || 0)}
-            className="w-24 bg-crt-bg border border-crt-border px-2 py-1 text-sm text-crt-amber text-right"
+            className="w-24 bg-crt-bg border border-crt-border px-2 py-1 text-base text-crt-amber text-right"
           />
         </div>
       </CrtPanel>
@@ -22,7 +22,7 @@ export function NotesCredits({ character, update }: CharacterProps) {
           onChange={(e) => update('notes', e.target.value)}
           placeholder="Backstory, contacts, goals, debts..."
           rows={6}
-          className="w-full bg-crt-bg border border-crt-border px-2 py-1.5 text-xs text-crt-text resize-y placeholder:text-crt-text-dim"
+          className="w-full bg-crt-bg border border-crt-border px-2 py-1.5 text-sm text-crt-text resize-y placeholder:text-crt-text-dim"
         />
       </CrtPanel>
     </>

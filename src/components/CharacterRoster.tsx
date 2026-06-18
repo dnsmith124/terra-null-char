@@ -51,7 +51,7 @@ export function CharacterRoster({
     <Modal open={open} onClose={handleClose} title="Personnel Roster">
       <div className="space-y-1.5 max-h-[60vh] overflow-y-auto">
         {roster.length === 0 && (
-          <p className="text-xs text-crt-text-dim text-center py-4">No personnel on file.</p>
+          <p className="text-sm text-crt-text-dim text-center py-4">No personnel on file.</p>
         )}
         {roster.map((entry) => {
           const isActive = entry.id === activeId;
@@ -70,11 +70,11 @@ export function CharacterRoster({
                   }`}
                 >
                   <div className="flex items-center gap-2">
-                    <span className={`text-sm font-bold ${isActive ? 'text-crt-amber crt-glow' : 'text-crt-text-bright'}`}>
+                    <span className={`text-base font-bold ${isActive ? 'text-crt-amber crt-glow' : 'text-crt-text-bright'}`}>
                       {isActive ? '> ' : ''}{entry.name || 'UNNAMED'}
                     </span>
                   </div>
-                  <div className="text-[10px] text-crt-text-dim mt-0.5">
+                  <div className="text-xs text-crt-text-dim mt-0.5">
                     {entry.class} &middot; Lv.{entry.level}
                   </div>
                 </button>
@@ -83,14 +83,14 @@ export function CharacterRoster({
                     type="button"
                     onClick={() => setConfirmDeleteId(entry.id)}
                     aria-label={`Delete ${entry.name || 'unnamed character'}`}
-                    className="px-3 py-2.5 text-[10px] text-crt-text-dim active:text-crt-red shrink-0"
+                    className="px-3 py-2.5 text-xs text-crt-text-dim active:text-crt-red shrink-0"
                   >
                     DEL
                   </button>
                 )}
               </div>
               {isConfirming && (
-                <div className="flex items-center gap-2 px-2.5 pb-2 text-[10px]">
+                <div className="flex items-center gap-2 px-2.5 pb-2 text-xs">
                   <span className="text-crt-red">PURGE RECORD?</span>
                   <button
                     type="button"
@@ -115,7 +115,7 @@ export function CharacterRoster({
       <button
         type="button"
         onClick={handleCreate}
-        className="w-full mt-3 py-2.5 border border-dashed border-crt-border text-crt-text-dim text-sm active:bg-crt-panel-light"
+        className="w-full mt-3 py-2.5 border border-dashed border-crt-border text-crt-text-dim text-base active:bg-crt-panel-light"
       >
         + New Personnel
       </button>

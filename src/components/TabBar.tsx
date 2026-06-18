@@ -27,7 +27,7 @@ export function TabBar({ activeTab, onTabChange }: TabBarProps) {
             key={tab.id}
             type="button"
             onClick={() => onTabChange(tab.id)}
-            className={`flex-1 py-3 text-xs tracking-widest transition-colors ${
+            className={`flex-1 py-3 text-sm tracking-widest transition-colors ${
               isActive
                 ? 'text-crt-amber border-t-2 border-crt-amber -mt-[2px] crt-glow bg-crt-panel'
                 : 'text-crt-text-dim active:bg-crt-panel-light'

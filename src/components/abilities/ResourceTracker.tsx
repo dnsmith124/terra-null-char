@@ -12,15 +12,15 @@ export function ResourceTracker({ character, update }: CharacterProps) {
             value={character.classResourceName}
             onChange={(e) => update('classResourceName', e.target.value)}
             placeholder="Resource name (e.g. Rig Points)..."
-            className="flex-1 bg-crt-bg border border-crt-border px-2 py-1 text-sm text-crt-text-bright placeholder:text-crt-text-dim"
+            className="flex-1 bg-crt-bg border border-crt-border px-2 py-1 text-base text-crt-text-bright placeholder:text-crt-text-dim"
           />
           <div className="flex items-center gap-1">
-            <span className="text-[10px] text-crt-text-dim">Max:</span>
+            <span className="text-xs text-crt-text-dim">Max:</span>
             <input
               type="number"
               value={character.classResourceMax}
               onChange={(e) => update('classResourceMax', Math.max(0, parseInt(e.target.value) || 0))}
-              className="w-10 bg-crt-bg border border-crt-border px-1 py-1 text-sm text-center text-crt-amber"
+              className="w-10 bg-crt-bg border border-crt-border px-1 py-1 text-base text-center text-crt-amber"
             />
           </div>
         </div>

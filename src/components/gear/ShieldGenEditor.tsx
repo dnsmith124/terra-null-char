@@ -11,7 +11,7 @@ export function ShieldGenEditor({ shieldGenerator, onChange }: ShieldGenEditorPr
       <button
         type="button"
         onClick={() => onChange({ name: '', maxCharges: 2, bonusEffect: '' })}
-        className="w-full py-2 border border-dashed border-crt-border text-crt-text-dim text-sm"
+        className="w-full py-2 border border-dashed border-crt-border text-crt-text-dim text-base"
       >
         + Equip Shield Generator
       </button>
@@ -26,23 +26,23 @@ export function ShieldGenEditor({ shieldGenerator, onChange }: ShieldGenEditorPr
           value={shieldGenerator.name}
           onChange={(e) => onChange({ ...shieldGenerator, name: e.target.value })}
           placeholder="Generator name..."
-          className="flex-1 bg-crt-bg border border-crt-border px-2 py-1 text-sm text-crt-text-bright placeholder:text-crt-text-dim"
+          className="flex-1 bg-crt-bg border border-crt-border px-2 py-1 text-base text-crt-text-bright placeholder:text-crt-text-dim"
         />
         <button
           type="button"
           onClick={() => onChange(null)}
-          className="px-2 text-crt-red-dim text-xs border border-crt-border"
+          className="px-2 text-crt-red-dim text-sm border border-crt-border"
         >
           Unequip
         </button>
       </div>
       <div className="flex gap-3 items-center">
-        <label className="text-[10px] text-crt-text-dim uppercase">Max Charges:</label>
+        <label className="text-xs text-crt-text-dim uppercase">Max Charges:</label>
         <input
           type="number"
           value={shieldGenerator.maxCharges}
           onChange={(e) => onChange({ ...shieldGenerator, maxCharges: Math.max(0, parseInt(e.target.value) || 0) })}
-          className="w-14 bg-crt-bg border border-crt-border px-2 py-1 text-sm text-center text-crt-amber"
+          className="w-14 bg-crt-bg border border-crt-border px-2 py-1 text-base text-center text-crt-amber"
         />
       </div>
       <textarea
@@ -50,7 +50,7 @@ export function ShieldGenEditor({ shieldGenerator, onChange }: ShieldGenEditorPr
         onChange={(e) => onChange({ ...shieldGenerator, bonusEffect: e.target.value })}
         placeholder="Bonus effect..."
         rows={2}
-        className="w-full bg-crt-bg border border-crt-border px-2 py-1 text-xs text-crt-text resize-none placeholder:text-crt-text-dim"
+        className="w-full bg-crt-bg border border-crt-border px-2 py-1 text-sm text-crt-text resize-none placeholder:text-crt-text-dim"
       />
     </div>
   );

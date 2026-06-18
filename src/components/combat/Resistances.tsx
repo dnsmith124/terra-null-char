@@ -18,34 +18,34 @@ export function Resistances({ character, update }: CharacterProps) {
     <>
       <div>
         <div className="flex items-center justify-between mb-1">
-          <span className="text-[10px] text-crt-text-dim uppercase tracking-wider">Resistances / Weaknesses</span>
+          <span className="text-xs text-crt-text-dim uppercase tracking-wider">Resistances / Weaknesses</span>
           <button
             type="button"
             onClick={() => setShowAdd(true)}
-            className="text-[10px] text-crt-amber-dim active:text-crt-amber"
+            className="text-xs text-crt-amber-dim active:text-crt-amber"
           >
             + Add
           </button>
         </div>
-        {allModifiers.length === 0 && <span className="text-xs text-crt-text-dim">None</span>}
+        {allModifiers.length === 0 && <span className="text-sm text-crt-text-dim">None</span>}
         <div className="space-y-0.5">
           {allModifiers.map((mod) => {
             const isAuto = speciesAuto.some((a) => a.id === mod.id);
             const isRes = mod.effect === 'resistance';
             return (
-              <div key={mod.id} className="flex items-center gap-2 text-xs">
+              <div key={mod.id} className="flex items-center gap-2 text-sm">
                 <span className={isRes ? 'text-crt-green' : 'text-crt-red'}>
                   {isRes ? 'RES' : 'WEAK'}
                 </span>
                 <span className="text-crt-text">{mod.damageType}</span>
                 {mod.scope && <span className="text-crt-text-dim">({mod.scope})</span>}
                 {isAuto ? (
-                  <span className="text-[10px] text-crt-text-dim ml-auto">[Species]</span>
+                  <span className="text-xs text-crt-text-dim ml-auto">[Species]</span>
                 ) : (
                   <button
                     type="button"
                     onClick={() => removeManual(mod.id)}
-                    className="text-crt-red-dim ml-auto text-xs"
+                    className="text-crt-red-dim ml-auto text-sm"
                   >
                     &times;
                   </button>
@@ -85,14 +85,14 @@ function AddModifierForm({ onAdd }: { onAdd: (mod: DamageModifier) => void }) {
   return (
     <div className="space-y-3">
       <div>
-        <label className="text-[10px] text-crt-text-dim uppercase">Effect</label>
+        <label className="text-xs text-crt-text-dim uppercase">Effect</label>
         <div className="flex gap-2 mt-1">
           {(['resistance', 'weakness'] as const).map((e) => (
             <button
               key={e}
               type="button"
               onClick={() => setEffect(e)}
-              className={`flex-1 py-1.5 text-xs border rounded-sm ${
+              className={`flex-1 py-1.5 text-sm border rounded-sm ${
                 effect === e
                   ? e === 'resistance'
                     ? 'border-crt-green text-crt-green bg-crt-green/10'
@@ -106,11 +106,11 @@ function AddModifierForm({ onAdd }: { onAdd: (mod: DamageModifier) => void }) {
         </div>
       </div>
       <div>
-        <label className="text-[10px] text-crt-text-dim uppercase">Damage Type</label>
+        <label className="text-xs text-crt-text-dim uppercase">Damage Type</label>
         <select
           value={damageType}
           onChange={(e) => setDamageType(e.target.value as DamageType)}
-          className="w-full bg-crt-bg border border-crt-border px-2 py-1.5 text-sm mt-1"
+          className="w-full bg-crt-bg border border-crt-border px-2 py-1.5 text-base mt-1"
         >
           <option value="Kinetic">Kinetic</option>
           <option value="Energy">Energy</option>
@@ -119,11 +119,11 @@ function AddModifierForm({ onAdd }: { onAdd: (mod: DamageModifier) => void }) {
       </div>
       {damageType !== 'Melee' && (
         <div>
-          <label className="text-[10px] text-crt-text-dim uppercase">Scope</label>
+          <label className="text-xs text-crt-text-dim uppercase">Scope</label>
           <select
             value={scope}
             onChange={(e) => setScope(e.target.value as DamageScope | 'none')}
-            className="w-full bg-crt-bg border border-crt-border px-2 py-1.5 text-sm mt-1"
+            className="w-full bg-crt-bg border border-crt-border px-2 py-1.5 text-base mt-1"
           >
             <option value="HP">HP</option>
             <option value="Shield">Shield</option>
@@ -134,7 +134,7 @@ function AddModifierForm({ onAdd }: { onAdd: (mod: DamageModifier) => void }) {
       <button
         type="button"
         onClick={submit}
-        className="w-full py-2 text-xs text-crt-amber border border-crt-amber active:bg-crt-panel-light"
+        className="w-full py-2 text-sm text-crt-amber border border-crt-amber active:bg-crt-panel-light"
       >
         Add
       </button>

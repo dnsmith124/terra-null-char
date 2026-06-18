@@ -19,8 +19,8 @@ export function DerivedStats({ character }: DerivedStatsProps) {
     <div className="grid grid-cols-6 gap-1">
       {stats.map(({ label, value }) => (
         <div key={label} className="text-center">
-          <div className="text-[9px] text-crt-text-dim uppercase tracking-wider">{label}</div>
-          <div className="text-sm text-crt-amber crt-glow">{value}</div>
+          <div className="text-[11px] text-crt-text-dim uppercase tracking-wider">{label}</div>
+          <div className="text-base text-crt-amber crt-glow">{value}</div>
         </div>
       ))}
     </div>

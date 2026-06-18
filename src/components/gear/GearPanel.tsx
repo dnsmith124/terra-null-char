@@ -104,22 +104,22 @@ function SpecialEditor({ special, onChange }: { special: SpecialItem | null; onC
         value={item.name}
         onChange={(e) => handleChange('name', e.target.value)}
         placeholder="Item name..."
-        className="w-full bg-crt-bg border border-crt-border px-2 py-1 text-sm text-crt-text-bright placeholder:text-crt-text-dim"
+        className="w-full bg-crt-bg border border-crt-border px-2 py-1 text-base text-crt-text-bright placeholder:text-crt-text-dim"
       />
       <textarea
         value={item.description}
         onChange={(e) => handleChange('description', e.target.value)}
         placeholder="Effect description..."
         rows={2}
-        className="w-full bg-crt-bg border border-crt-border px-2 py-1 text-sm text-crt-text resize-none"
+        className="w-full bg-crt-bg border border-crt-border px-2 py-1 text-base text-crt-text resize-none"
       />
       <div className="flex items-center gap-2">
-        <span className="text-xs text-crt-text-dim">EVA Bonus:</span>
+        <span className="text-sm text-crt-text-dim">EVA Bonus:</span>
         <input
           type="number"
           value={item.evaBonus}
           onChange={(e) => handleChange('evaBonus', parseInt(e.target.value) || 0)}
-          className="w-12 bg-crt-bg border border-crt-border px-2 py-1 text-sm text-center text-crt-amber"
+          className="w-12 bg-crt-bg border border-crt-border px-2 py-1 text-base text-center text-crt-amber"
         />
       </div>
     </div>
@@ -138,25 +138,25 @@ function ContainerSection({ slots, maxSlots, onSlotsChange, items, onAddItem, on
   return (
     <div className="space-y-2">
       <div className="flex items-center gap-3">
-        <span className="text-xs text-crt-text-dim">Slots:</span>
+        <span className="text-sm text-crt-text-dim">Slots:</span>
         <div className="flex items-center gap-1">
           <button
             type="button"
             onClick={() => { if (slots > 0) onSlotsChange(slots - 1); }}
-            className="w-6 h-6 text-xs border border-crt-border text-crt-text-dim active:bg-crt-panel-light"
+            className="w-6 h-6 text-sm border border-crt-border text-crt-text-dim active:bg-crt-panel-light"
           >
             −
           </button>
-          <span className="text-sm text-crt-amber w-6 text-center">{slots}</span>
+          <span className="text-base text-crt-amber w-6 text-center">{slots}</span>
           <button
             type="button"
             onClick={() => { if (slots < maxSlots) onSlotsChange(slots + 1); }}
-            className="w-6 h-6 text-xs border border-crt-border text-crt-text-dim active:bg-crt-panel-light"
+            className="w-6 h-6 text-sm border border-crt-border text-crt-text-dim active:bg-crt-panel-light"
           >
             +
           </button>
         </div>
-        <span className="text-[10px] text-crt-text-dim">max {maxSlots} (STR)</span>
+        <span className="text-xs text-crt-text-dim">max {maxSlots} (STR)</span>
       </div>
       <div className="space-y-1">
         {items.map((item) => (
@@ -166,16 +166,16 @@ function ContainerSection({ slots, maxSlots, onSlotsChange, items, onAddItem, on
               value={item.name}
               onChange={(e) => onUpdateItem(item.id, 'name', e.target.value)}
               placeholder="Item..."
-              className="flex-1 bg-crt-bg border border-crt-border px-2 py-1 text-xs text-crt-text-bright placeholder:text-crt-text-dim"
+              className="flex-1 bg-crt-bg border border-crt-border px-2 py-1 text-sm text-crt-text-bright placeholder:text-crt-text-dim"
             />
             <input
               type="text"
               value={item.description}
               onChange={(e) => onUpdateItem(item.id, 'description', e.target.value)}
               placeholder="Notes..."
-              className="flex-1 bg-crt-bg border border-crt-border px-2 py-1 text-xs text-crt-text placeholder:text-crt-text-dim"
+              className="flex-1 bg-crt-bg border border-crt-border px-2 py-1 text-sm text-crt-text placeholder:text-crt-text-dim"
             />
-            <button type="button" onClick={() => onRemoveItem(item.id)} className="text-crt-red-dim text-xs px-1">
+            <button type="button" onClick={() => onRemoveItem(item.id)} className="text-crt-red-dim text-sm px-1">
               &times;
             </button>
           </div>
@@ -184,7 +184,7 @@ function ContainerSection({ slots, maxSlots, onSlotsChange, items, onAddItem, on
           <button
             type="button"
             onClick={onAddItem}
-            className="w-full py-1.5 border border-dashed border-crt-border text-crt-text-dim text-xs active:bg-crt-panel-light"
+            className="w-full py-1.5 border border-dashed border-crt-border text-crt-text-dim text-sm active:bg-crt-panel-light"
           >
             + Add Item ({slots - items.length} slots remaining)
           </button>

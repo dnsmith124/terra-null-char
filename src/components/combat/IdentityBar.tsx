@@ -28,15 +28,15 @@ export function IdentityBar({ character, update, applyClass }: CharacterProps) {
           value={character.name}
           onChange={(e) => update('name', e.target.value)}
           placeholder="CHARACTER NAME"
-          className="w-full bg-transparent border-b-2 border-crt-amber px-1 py-1 text-lg text-crt-amber-bright crt-glow uppercase tracking-wider placeholder:text-crt-amber-dim focus:outline-none"
+          className="w-full bg-transparent border-b-2 border-crt-amber px-1 py-1 text-xl text-crt-amber-bright crt-glow uppercase tracking-wider placeholder:text-crt-amber-dim focus:outline-none"
         />
         <div className="grid grid-cols-4 gap-2">
           <div>
-            <label className="text-[10px] text-crt-text-dim uppercase block">Species</label>
+            <label className="text-xs text-crt-text-dim uppercase block">Species</label>
             <select
               value={character.species}
               onChange={(e) => update('species', e.target.value as Species)}
-              className="w-full bg-crt-bg border border-crt-border px-1 py-1 text-xs"
+              className="w-full bg-crt-bg border border-crt-border px-1 py-1 text-sm"
             >
               {SPECIES_LIST.map((s) => (
                 <option key={s} value={s}>{s}</option>
@@ -44,11 +44,11 @@ export function IdentityBar({ character, update, applyClass }: CharacterProps) {
             </select>
           </div>
           <div>
-            <label className="text-[10px] text-crt-text-dim uppercase block">Class</label>
+            <label className="text-xs text-crt-text-dim uppercase block">Class</label>
             <select
               value={character.class}
               onChange={(e) => handleClassChange(e.target.value as CharacterClass)}
-              className="w-full bg-crt-bg border border-crt-border px-1 py-1 text-xs"
+              className="w-full bg-crt-bg border border-crt-border px-1 py-1 text-sm"
             >
               {CLASS_LIST.map((c) => (
                 <option key={c} value={c}>{c}</option>
@@ -56,11 +56,11 @@ export function IdentityBar({ character, update, applyClass }: CharacterProps) {
             </select>
           </div>
           <div>
-            <label className="text-[10px] text-crt-text-dim uppercase block">Level</label>
+            <label className="text-xs text-crt-text-dim uppercase block">Level</label>
             <select
               value={character.level}
               onChange={(e) => update('level', parseInt(e.target.value))}
-              className="w-full bg-crt-bg border border-crt-border px-1 py-1 text-xs"
+              className="w-full bg-crt-bg border border-crt-border px-1 py-1 text-sm"
             >
               {[1, 2, 3, 4, 5].map((l) => (
                 <option key={l} value={l}>{l}</option>
@@ -68,8 +68,8 @@ export function IdentityBar({ character, update, applyClass }: CharacterProps) {
             </select>
           </div>
           <div>
-            <label className="text-[10px] text-crt-text-dim uppercase block">EVA Die</label>
-            <div className="bg-crt-bg border border-crt-border px-1 py-1 text-xs text-crt-amber text-center">
+            <label className="text-xs text-crt-text-dim uppercase block">EVA Die</label>
+            <div className="bg-crt-bg border border-crt-border px-1 py-1 text-sm text-crt-amber text-center">
               d{evaDie}
             </div>
           </div>
@@ -78,21 +78,21 @@ export function IdentityBar({ character, update, applyClass }: CharacterProps) {
 
       <Modal open={pendingClass !== null} onClose={() => setPendingClass(null)} title="Change Class">
         <div className="space-y-3">
-          <p className="text-sm text-crt-text">
+          <p className="text-base text-crt-text">
             Changing class will replace your signature mechanic and abilities. Continue?
           </p>
           <div className="flex gap-2">
             <button
               type="button"
               onClick={() => setPendingClass(null)}
-              className="flex-1 py-2 text-xs text-crt-text-dim border border-crt-border"
+              className="flex-1 py-2 text-sm text-crt-text-dim border border-crt-border"
             >
               Cancel
             </button>
             <button
               type="button"
               onClick={() => { if (pendingClass) applyClass(pendingClass); setPendingClass(null); }}
-              className="flex-1 py-2 text-xs text-crt-amber border border-crt-amber active:bg-crt-panel-light"
+              className="flex-1 py-2 text-sm text-crt-amber border border-crt-amber active:bg-crt-panel-light"
             >
               Confirm
             </button>

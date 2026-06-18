@@ -18,10 +18,10 @@ export function CrtPanel({ title, children, className = '', color = 'amber' }: C
         <button
           type="button"
           onClick={() => setExpanded(!expanded)}
-          className={`w-full flex items-center justify-between px-3 py-1.5 ${!expanded ? '' : `border-b ${borderColor}`} ${titleColor} text-xs uppercase tracking-widest text-left`}
+          className={`w-full flex items-center justify-between px-3 py-1.5 ${!expanded ? '' : `border-b ${borderColor}`} ${titleColor} text-sm uppercase tracking-widest text-left`}
         >
           <span>{title}</span>
-          <span className="text-[10px]">{expanded ? '▼' : '▶'}</span>
+          <span className="text-xs">{expanded ? '▼' : '▶'}</span>
         </button>
       )}
       {expanded && <div className="p-3">{children}</div>}

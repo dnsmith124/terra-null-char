@@ -40,13 +40,13 @@ export function Shell({ renderPanel, character, onImport, roster, onSwitch, onCr
     <div className="h-full flex flex-col crt-scanlines crt-flicker">
       <header className="px-3 py-2 border-b border-crt-border bg-crt-bg flex items-center justify-between shrink-0">
         <div className="flex items-center gap-1.5 min-w-0">
-          <span className="text-[10px] uppercase tracking-[0.3em] text-crt-amber-dim hidden sm:inline">
+          <span className="text-xs uppercase tracking-[0.3em] text-crt-amber-dim hidden sm:inline">
             Terra Null //
           </span>
           <button
             type="button"
             onClick={() => setShowRoster(true)}
-            className="text-[10px] uppercase tracking-wider text-crt-amber active:text-crt-amber-bright truncate max-w-[160px]"
+            className="text-xs uppercase tracking-wider text-crt-amber active:text-crt-amber-bright truncate max-w-[160px]"
           >
             {character.name || 'UNNAMED'} ▾
           </button>
@@ -54,7 +54,7 @@ export function Shell({ renderPanel, character, onImport, roster, onSwitch, onCr
         <button
           type="button"
           onClick={() => setShowMenu(true)}
-          className="text-[10px] text-crt-text-dim active:text-crt-amber tracking-wider shrink-0"
+          className="text-xs text-crt-text-dim active:text-crt-amber tracking-wider shrink-0"
         >
           [MENU]
         </button>
@@ -79,14 +79,14 @@ export function Shell({ renderPanel, character, onImport, roster, onSwitch, onCr
           <button
             type="button"
             onClick={() => { exportCharacter(character); setShowMenu(false); }}
-            className="w-full py-2.5 text-sm text-crt-amber border border-crt-border active:bg-crt-panel-light text-left px-3"
+            className="w-full py-2.5 text-base text-crt-amber border border-crt-border active:bg-crt-panel-light text-left px-3"
           >
             Export Character (JSON)
           </button>
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="w-full py-2.5 text-sm text-crt-amber border border-crt-border active:bg-crt-panel-light text-left px-3"
+            className="w-full py-2.5 text-base text-crt-amber border border-crt-border active:bg-crt-panel-light text-left px-3"
           >
             Import Character (JSON)
           </button>
@@ -98,18 +98,18 @@ export function Shell({ renderPanel, character, onImport, roster, onSwitch, onCr
             className="hidden"
           />
           {importError && (
-            <p className="text-xs text-crt-red px-3">{importError}</p>
+            <p className="text-sm text-crt-red px-3">{importError}</p>
           )}
           <div className="border-t border-crt-border pt-2 mt-3">
             <button
               type="button"
               onClick={() => { onCreate(); setShowMenu(false); }}
-              className="w-full py-2.5 text-sm text-crt-amber border border-crt-border active:bg-crt-panel-light text-left px-3"
+              className="w-full py-2.5 text-base text-crt-amber border border-crt-border active:bg-crt-panel-light text-left px-3"
             >
               New Character
             </button>
           </div>
-          <div className="text-[10px] text-crt-text-dim text-center pt-2">
+          <div className="text-xs text-crt-text-dim text-center pt-2">
             Terra Null Character Terminal v0.4
           </div>
         </div>
