@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { CharacterProps } from '../../hooks/useCharacterTypes';
 import type { Wound, DamageType, WoundSeverity } from '../../types/character';
 import { Modal } from '../shared/Modal';
-import { WOUND_TABLES, getWoundSeverity } from '../../data/wounds';
+import { WOUND_TABLES, getWoundSeverity, type WoundTableEntry } from '../../data/wounds';
 import { rollDie } from '../../utils/dice';
 
 export function WoundLog({ character, update }: CharacterProps) {
@@ -93,7 +93,7 @@ function severityColor(severity: WoundSeverity): string {
 
 function WoundRoller({ woundCount, onAccept }: { woundCount: number; onAccept: (wound: Wound) => void }) {
   const [damageType, setDamageType] = useState<DamageType>('Kinetic');
-  const [result, setResult] = useState<{ roll: number; entry: ReturnType<typeof getEntry> | null; severity: WoundSeverity } | null>(null);
+  const [result, setResult] = useState<{ roll: number; entry: WoundTableEntry | null; severity: WoundSeverity } | null>(null);
 
   const severity = getWoundSeverity(woundCount);
   const tableType = damageType === 'Melee' ? 'Kinetic' : damageType;

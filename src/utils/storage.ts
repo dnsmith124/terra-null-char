@@ -1,17 +1,76 @@
-import type { Character } from '../types/character';
+import type { Character, RosterEntry } from '../types/character';
 
-const STORAGE_KEY = 'terra-null-character';
+const ROSTER_KEY = 'terra-null-roster';
+const ACTIVE_KEY = 'terra-null-active';
+const CHAR_PREFIX = 'terra-null-char-';
+const LEGACY_KEY = 'terra-null-character';
 
-export function saveCharacter(character: Character): void {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(character));
+export function loadRoster(): RosterEntry[] {
+  const raw = localStorage.getItem(ROSTER_KEY);
+  if (!raw) return [];
+  try {
+    return JSON.parse(raw) as RosterEntry[];
+  } catch {
+    return [];
+  }
 }
 
-export function loadCharacter(): Character | null {
-  const raw = localStorage.getItem(STORAGE_KEY);
+export function saveRoster(roster: RosterEntry[]): void {
+  localStorage.setItem(ROSTER_KEY, JSON.stringify(roster));
+}
+
+export function getActiveId(): string | null {
+  return localStorage.getItem(ACTIVE_KEY);
+}
+
+export function setActiveId(id: string): void {
+  localStorage.setItem(ACTIVE_KEY, id);
+}
+
+export function saveCharacter(character: Character): void {
+  localStorage.setItem(CHAR_PREFIX + character.id, JSON.stringify(character));
+  const roster = loadRoster();
+  const idx = roster.findIndex((e) => e.id === character.id);
+  const entry: RosterEntry = {
+    id: character.id,
+    name: character.name,
+    class: character.class,
+    level: character.level,
+  };
+  if (idx >= 0) {
+    roster[idx] = entry;
+  } else {
+    roster.push(entry);
+  }
+  saveRoster(roster);
+}
+
+export function loadCharacterById(id: string): Character | null {
+  const raw = localStorage.getItem(CHAR_PREFIX + id);
   if (!raw) return null;
   try {
     return JSON.parse(raw) as Character;
   } catch {
+    return null;
+  }
+}
+
+export function deleteCharacterData(id: string): void {
+  localStorage.removeItem(CHAR_PREFIX + id);
+  saveRoster(loadRoster().filter((e) => e.id !== id));
+}
+
+export function migrateFromLegacy(): Character | null {
+  const raw = localStorage.getItem(LEGACY_KEY);
+  if (!raw) return null;
+  try {
+    const char = JSON.parse(raw) as Character;
+    saveCharacter(char);
+    setActiveId(char.id);
+    localStorage.removeItem(LEGACY_KEY);
+    return char;
+  } catch {
+    localStorage.removeItem(LEGACY_KEY);
     return null;
   }
 }
@@ -32,7 +91,7 @@ export function importCharacter(file: File): Promise<Character> {
     reader.onload = () => {
       try {
         const char = JSON.parse(reader.result as string) as Character;
-        if (!char.id || !char.name === undefined || !char.species || !char.class) {
+        if (!char.id || char.name === undefined || !char.species || !char.class) {
           reject(new Error('Invalid character file'));
           return;
         }

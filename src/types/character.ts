@@ -106,6 +106,13 @@ export interface Wound {
   damageType: DamageType;
 }
 
+export interface RosterEntry {
+  id: string;
+  name: string;
+  class: CharacterClass;
+  level: number;
+}
+
 export interface Character {
   id: string;
   name: string;
