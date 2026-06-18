@@ -1,4 +1,5 @@
-import { type ReactNode, useEffect } from 'react';
+import { type ReactNode } from 'react';
+import { useBodyScrollLock } from '../../hooks/useBodyScrollLock';
 
 interface ModalProps {
   open: boolean;
@@ -8,17 +9,12 @@ interface ModalProps {
 }
 
 export function Modal({ open, onClose, title, children }: ModalProps) {
-  useEffect(() => {
-    if (open) {
-      document.body.style.overflow = 'hidden';
-      return () => { document.body.style.overflow = ''; };
-    }
-  }, [open]);
+  useBodyScrollLock(open);
 
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center">
+    <div className="fixed inset-0 z-100 flex items-end sm:items-center justify-center">
       <div className="absolute inset-0 bg-black/80" onClick={onClose} />
       <div className="relative bg-crt-bg border-2 border-crt-border w-full sm:max-w-md max-h-[85vh] flex flex-col rounded-t-lg sm:rounded-lg">
         <div className="flex items-center justify-between px-4 py-3 border-b border-crt-border">
