@@ -53,6 +53,10 @@ export const SKILLS: SkillDef[] = [
 
 export const SKILL_CATEGORIES: SkillCategory[] = ['Social', 'Physical', 'Mental', 'Practical', 'Weapons'];
 
+export function getSkillName(skillId: string): string {
+  return SKILLS.find((s) => s.id === skillId)?.name ?? skillId;
+}
+
 export const SKILL_DIE_TIERS: Record<number, string> = {
   0: 'd10',
   1: 'd8',
