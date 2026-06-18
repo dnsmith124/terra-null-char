@@ -34,6 +34,7 @@ function App() {
       onSwitch={switchCharacter}
       onCreate={createCharacter}
       onDelete={deleteCharacter}
+      onWizardComplete={charState.replaceCharacter}
     />
   );
 }
