@@ -46,6 +46,7 @@ src/
 │   └── storage.ts             # localStorage save/load, JSON file export/import
 ├── components/
 │   ├── Shell.tsx              # App shell — header, tab bar, system menu modal
+│   ├── CharacterRoster.tsx    # Multi-character roster modal (create/switch/delete)
 │   ├── TabBar.tsx             # 4-tab nav: Combat, Gear, Skills, Abilities
 │   ├── shared/
 │   │   ├── CrtPanel.tsx       # Collapsible section panel with CRT styling
@@ -163,12 +164,32 @@ When a character takes HP damage, they risk wounds. Wound severity escalates:
 
 Each wound permanently reduces Grit Cap by 1. Wound tables are split by damage type (Kinetic/Energy), each with 8 entries per severity tier (rolled on d8).
 
+## Multi-Character Roster
+
+The app supports multiple characters via a roster system accessible from the header:
+
+- **Character Switcher** — Tap the character name in the header to open the Personnel Roster modal
+- **Create** — "+ New Personnel" in the roster or "New Character" in the system menu creates a blank character and switches to it
+- **Switch** — Tap any roster entry to load that character; all data is preserved independently
+- **Delete** — DEL button on each entry (hidden when only 1 character remains) with inline "PURGE RECORD?" confirmation
+- **Migration** — Existing single-character data is auto-migrated to the roster format on first load
+
+### Storage Schema
+
+Each character is stored independently in `localStorage`:
+
+| Key | Value |
+|-----|-------|
+| `terra-null-roster` | Lightweight index: `{ id, name, class, level }[]` |
+| `terra-null-active` | UUID of the currently active character |
+| `terra-null-char-{id}` | Full character JSON per character |
+
 ## Persistence & Data
 
-- **Auto-save**: Character state saves to `localStorage` on every change
-- **Export**: Downloads character as a `.terra-null.json` file
-- **Import**: Upload a `.terra-null.json` file with validation (requires id, name, species, class)
-- **Reset**: Clears all data to defaults with confirmation dialog
+- **Auto-save**: Character state saves to `localStorage` on every change, roster index stays in sync
+- **Export**: Downloads active character as a `.terra-null.json` file
+- **Import**: Upload a `.terra-null.json` file — imports as a new roster entry with a fresh UUID
+- **New Character**: Creates a blank character added to the roster (replaces the old "Reset All")
 
 ## UI Design
 
