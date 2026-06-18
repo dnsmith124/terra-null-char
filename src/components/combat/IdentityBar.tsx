@@ -5,10 +5,13 @@ import { SPECIES_LIST } from '../../data/species';
 import { SPECIES } from '../../data/species';
 import { CLASS_LIST } from '../../data/classes';
 import { Modal } from '../shared/Modal';
+import { BackgroundPicker } from '../shared/BackgroundPicker';
+import { applyBackgroundChange } from '../../utils/background';
 
-export function IdentityBar({ character, update, applyClass }: CharacterProps) {
+export function IdentityBar({ character, update, applyClass, patchCharacter }: CharacterProps) {
   const evaDie = SPECIES[character.species].evaDie;
   const [pendingClass, setPendingClass] = useState<CharacterClass | null>(null);
+  const [showBgPicker, setShowBgPicker] = useState(false);
 
   const handleClassChange = (cls: CharacterClass) => {
     if (cls === character.class) return;
@@ -74,7 +77,26 @@ export function IdentityBar({ character, update, applyClass }: CharacterProps) {
             </div>
           </div>
         </div>
+        <div className="col-span-2">
+          <label className="text-xs text-crt-text-dim uppercase block">Background</label>
+          <button
+            type="button"
+            onClick={() => setShowBgPicker(true)}
+            className="w-full bg-crt-bg border border-crt-border px-1 py-1 text-sm text-left"
+          >
+            {character.background || <span className="text-crt-text-dim">None</span>}
+          </button>
+        </div>
       </div>
+
+      <BackgroundPicker
+        open={showBgPicker}
+        onClose={() => setShowBgPicker(false)}
+        currentBackground={character.background}
+        onSelect={(bg) => {
+          patchCharacter(applyBackgroundChange(character, bg));
+        }}
+      />
 
       <Modal open={pendingClass !== null} onClose={() => setPendingClass(null)} title="Change Class">
         <div className="space-y-3">
