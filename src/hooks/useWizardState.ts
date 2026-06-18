@@ -4,7 +4,7 @@ import type { WizardDraft } from '../types/wizard';
 import { SKILLS } from '../data/skills';
 import { buildCharacterFromWizard } from '../utils/characterFactory';
 
-const TOTAL_STEPS = 8;
+const TOTAL_STEPS = 9;
 
 export type { WizardDraft };
 
@@ -46,18 +46,19 @@ export function useWizardState() {
 
   const canProceed = useCallback((s: number, d: WizardDraft): boolean => {
     switch (s) {
-      case 0: return d.class !== null;
-      case 1: return d.species !== null;
-      case 2: {
+      case 0: return true;
+      case 1: return d.class !== null;
+      case 2: return d.species !== null;
+      case 3: {
         if (d.attributeMethod === 'standard') return d.standardHighAttr !== null && d.standardBumpAttr !== null;
         if (d.attributeMethod === 'random') return d.randomRolls !== null;
         return false;
       }
-      case 3: return true;
-      case 4: return selectedSkillCount(d) >= 7;
-      case 5: return true;
-      case 6: return d.name.trim().length > 0 && d.traits.length >= 2;
-      case 7: return true;
+      case 4: return true;
+      case 5: return selectedSkillCount(d) >= 7;
+      case 6: return true;
+      case 7: return d.name.trim().length > 0 && d.traits.length >= 2;
+      case 8: return true;
       default: return false;
     }
   }, []);
