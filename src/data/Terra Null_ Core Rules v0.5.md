@@ -57,7 +57,7 @@ What does the system need to support?
 | Attributes:  Each character is defined by four core attributes. These represent your character’s raw potential: their natural talents and capacities both physical and mental. They influence your [stats](https://docs.google.com/document/d/11gkm8LBAwOkNbzi3kto9b5YEPaCodvJweHJ1YKITRdw/edit#heading=h.q91yh8vqbmyy) and your interactions with the world. They are what the DM calls for when asking for a [check](https://docs.google.com/document/d/11gkm8LBAwOkNbzi3kto9b5YEPaCodvJweHJ1YKITRdw/edit#heading=h.zezs9lffycrk) or [contest](https://docs.google.com/document/d/11gkm8LBAwOkNbzi3kto9b5YEPaCodvJweHJ1YKITRdw/edit#heading=h.c97byfwgrscx). Strength (STR): Raw physical power, muscular control. Determines how much you can carry (Packs and Belts), and your ability to perform physically demanding actions (lifting, pushing, carrying, etc). Agility (AGL): Speed, reflexes, bodily coordination. Affects movement speed (MVMT), Initiative, and your ability to react quickly, dodge hazards, or slip through tight spaces. Mind (MND): Cognitive power, focus, insight, willpower. Affects your Initiative and the majority of skills.  Vigor (VIG): Endurance, toughness, resilience. Determines how much HP you have and how well you recover from injuries. | Stats:  A character's derived stats (or simply “stats”) represent the impact of their Attributes and Gear on gameplay. HP (Starting: 1 \+ VIG): How much damage you can take before taking a wound or dying. MVMT (2 \+ AGL) (min 3, max 8): The number of tiles you can move on your turn. EVA Die (d10, d8, d6): The die tier you roll when evading. Determined by your species. EVA Stat: The number of EVA dice you roll when evading (granted by jumpsuit, mods, and special gear). Initiative (AGL \+ MND): Determines your turn order in combat, factoring in both mental acuity and physical quickness. Grit Cap (1 \+ VIG/2): The total number of Grit Points you can possess. Inventory Slots (Combined Pack \+ Belt): The number of items you can carry. Shield Charges (Equipped Shield Generator): The number of hits your shield will absorb before you take HP damage.  |
 | :---- | :---- |
 
-## Sapients:
+## Sapient Species:
 
 * **Terran**  
   * **Adaptable**: Checks with skills you aren't proficient in use d8s instead of d10s.  
@@ -69,7 +69,7 @@ What does the system need to support?
 * **Simulant**  
   * **Synthetic**: You are immune to Poisoned, Needled, and Winded. You do not eat, breathe, or sleep. Medicine checks targeting you use Engineering instead.  
   * **EVA d8**  
-* **Mantid**  
+* **K'thresh**  
   * **Winged**: You can fly as part of your movement, transitioning freely between the ground and the air. While airborne you ignore difficult terrain and may move freely over obstacles and other characters. You cannot benefit from cover while airborne.  
   * **EVA d6**  
 * **Keridan**  
@@ -104,7 +104,7 @@ Standard quality suits are common, affordable, and available at most outfitters,
 
 #### Helmets:
 
-Helmets provide 1-2 mod slots based on their quality (Standard, Prototype)). Helmet mods typically provide effects with a sensory or informational  benefit. (Ex: detect Cloaked within X tiles, \+1 die for Awareness)
+Helmets provide 1-2 mod slots based on their quality (Standard, Enhanced, Prototype)). Helmet mods typically provide effects with a sensory or informational  benefit. (Ex: detect Cloaked within X tiles, \+1 die for Awareness)
 
 #### Specials:
 
@@ -586,6 +586,8 @@ Graviton Gauntlets are among the most expensive consumer goods in the world, in 
 
 #### Nanobiotic: 
 
+*Give them time, they’ll grow on you.*
+
 **Signature Mechanic**: *Nanobot Swarm*  
 The Nanobiotic controls a swarm of tiny nanobots that can be commanded to harm their foes and heal their allies. When applied to a creature, swarm tokens gain Saturation each turn which can be Consumed to generate powerful effects.
 
@@ -685,7 +687,7 @@ Any hits that are avoided instead impact the cover the target is hiding behind. 
 
 When a character is reduced to 0 HP (referred to as “downed”)  two consequences occur: their Grit Cap is reduced by 1 and they take on a wound. Any Grit held in excess of the new cap is immediately lost. The character is  then returned to their max HP.
 
-If reducing the character’s Grit Cap by 1 would cause their Grit Cap to become negative, the character dies. 
+**If reducing the character’s Grit Cap by 1 would cause their Grit Cap to go negative, the character dies.** 
 
 When taking on a wound, the player rolls on the relevant wound table based on the source of the damage (kinetic/energy) and the number of wounds they already possess (0: Superficial, 1: Serious, 2+: Critical). 
 
@@ -1136,4 +1138,180 @@ During interstellar transit, the dreadnought itself becomes a temporary setting.
 Dreadnoughts run on established routes between systems with functioning graviton beam infrastructure. Scheduling and availability may vary: departure windows can create time pressure that intersects with the party's current objectives.
 
 Attempts are infrequently made to reach new systems aboard Dreadnoughts, though due to only the departing node providing graviton propulsion these voyages are extremely risky and time consuming. They should only be attempted under extreme circumstances.
+
+## Roleplaying:
+
+### Traits: 
+
+Traits represent your character's most prominent values, instincts, or behavioral tendencies. You may select from the trait list or create your own with GM approval.
+
+Traits start at level 1 and can increase to a maximum of level 5\. Each level corresponds to a die value:
+
+| Level | Bonus Dice |
+| ----- | ----- |
+| 1 | \+1 die |
+| 2 | \+1 die |
+| 3 | \+2 dice |
+| 4 | \+2 dice |
+| 5 | \+3 dice |
+
+When performing a skill check that is motivated by one of your traits, you may add your trait's bonus dice to the roll. These dice use the same die tier as the rest of the check. If you add your trait dice to a roll, that trait's level increases by 1\.
+
+When you act in a way that goes against one of your traits, its level decreases by 1\. If a trait reaches level 0, you may swap it for a different trait of an adjacent type (positive to negative, negative to neutral, neutral to negative or positive), working with the GM to ensure the change makes narrative sense.
+
+**Compulsion (Level 5):** When a trait reaches level 5, it has become a defining part of who you are. If you wish to act against it, you must roll a d12. On a 6 or higher, you are unable to act against the trait and must instead abide by it in a manner of your choosing.
+
+**Positive:** 
+
+* **Kind-hearted**: Always willing to help others and show compassion.  
+* **Generous**: Willing to share resources and help others without expecting anything in return.  
+* **Loyal**: Faithful and devoted to friends, family, and causes.  
+* **Honest**: Always tells the truth and maintains integrity.  
+* **Empathetic**: Able to understand and share the feelings of others.  
+* **Patient**: Able to wait calmly and endure difficult situations without frustration.  
+* **Optimistic**: Always sees the positive side of things and expects good outcomes.  
+* **Resourceful**: Finds quick and clever ways to overcome difficulties.  
+* **Dependable**: Can be relied upon to fulfill responsibilities and promises.  
+* **Resilient**: Able to recover quickly from setbacks and maintain a positive attitude.  
+* **Courageous**: Shows bravery and strength in the face of adversity.  
+* **Considerate**: Always mindful of others’ needs and feelings, acting with kindness.
+
+**Negative**:
+
+* **Greedy**: Always wanting more than one needs, often at the expense of others.  
+* **Selfish**: Concerned primarily with one's own needs and desires, often ignoring others.  
+* **Craven**: Lacks courage and avoids taking risks or facing danger.  
+* **Deceitful**: Frequently lies and manipulates others for personal gain.  
+* **Arrogant**: Has an inflated sense of self-importance and looks down on others.  
+* **Impatient**: Easily frustrated by delays or difficulties, often leading to rash actions.  
+* **Vindictive**: Holds grudges and seeks revenge for perceived wrongs.  
+* **Stubborn**: Unwilling to change opinions or adapt to new situations, often to their detriment.  
+* **Petty**: Concerned with trivial matters and inclined to hold grudges over insignificant issues.  
+* **Jealous**: Resentful of others' achievements or possessions, leading to feelings of envy.  
+* **Miserly**: Reluctant to spend money or share resources, often excessively frugal.  
+* **Gossipy**: Frequently engages in spreading rumors or talking about others behind their backs.  
+* **Manipulative**: Skilled at influencing others for personal gain, often using deceitful or underhanded tactics.
+
+**Neutral:**
+
+* **Pragmatic:** Focused on practical solutions rather than ideals or emotions.  
+* **Cautious:** Tend to think things through, sometimes to a fault, and avoid unnecessary risk.  
+* **Blunt:** Usually speak plainly and directly, regardless of how you might be received.  
+* **Ambitious:** Driven to achieve success and status, no matter the cost.   
+* **Proud:** Places great value in your personal achievements and identity.  
+* **Oblivious:** Frequently unaware of what others are thinking or feeling, though not out of malice.  
+* **Private:** Keeps thoughts and emotions guarded and values personal space and autonomy.  
+* **Detached:** Keeps emotional distance from situations and people.  
+* **Fastidious:** Pays close attention to detail, often to the point of obsession.  
+* **Calculating:** Thinks carefully and strategically, often several steps ahead.  
+* **Idealistic:** Strongly believes in certain principles or ideas of how things should be.  
+* **Skeptical:** Tends to not take things at face value; constantly questions others’ motives and claims.  
+* **Reckless:** Tends to act quickly without fully understanding the full consequences.
+
+## Character Creation:
+
+### 1\. Class:
+
+1. **Operative**: *Precision over power*. You capitalize on enemy mistakes and personal successes, marking targets as Exploited and punishing them with enhanced attacks and generating Grit when you succeed. Suited for players who want to be reactive, opportunistic, and versatile.  
+2. **Vanguard**: *First one in, last one standing*. You control the battlefield through proximity, applying Pressure tokens to adjacent enemies that punish them for ignoring you and reward you with Grit when they hit back. Suited for players who want to be aggressive, protective, and impossible to ignore.  
+3. **Technician**: *It's not a bug, it's a feature*. You deploy constructs like drones, turrets, and portable cover using Rig Points, extending your reach across the battlefield while your technical expertise solves problems outside of it. Suited for players who want to be inventive, resourceful, and always prepared.  
+4. **Wraith**: *Now you see me*. You use advanced tech to shift between being Visible and Cloaked, spending Grit to disappear and dealing bonus damage when you strike from the shadows. Suited for players who want to be elusive, deadly, and unpredictable.  
+5. **Commander**: *Abide by the protocol and victory is certain*. You issue Directives that passively enhance your squad, shaping how your team fights while your abilities redistribute resources and turn coordination into a mechanical advantage. Suited for players who want to be strategic, supportive, and force-multiplying.  
+6. **Graviton**: *Fundamental forces weaponized*. You wield a graviton gauntlet which allows you to warp space-time, rerolling dice for allies and against enemies, projecting gravity wells that push and pull creatures, and deflecting incoming attacks by bending probability. Suited for players who want to be disruptive, cerebral, and control the fragile threads of fate.  
+7. **Nanobiotic**: *Give them time, they’ll grow on you*. You command a swarm of nanobots that latch onto creatures and build Saturation over time, then Consume them to deal damage, restore health, or apply powerful status effects. Suited for players who want to be adaptive, patient, and in control of the battlefield's tempo.
+
+### 2\. Species:
+
+Select one of the following species, or roll a d6 to determine one randomly.
+
+1. **Terran**  
+   1. Tall and lanky, with frames stretched well beyond those of their Earth-bound ancestors by generations of low-gravity living, Terrans are the scattered remnants of a destroyed homeworld, spread across stations and colonies to which they've adapted but aren't ideally suited. Raw materials are plentiful, but the vast distances separating human settlements make transport and logistics the backbone of Terran civilization; a skilled pilot or navigator commands real respect, and a ship's engineer even more so. The search for a new Earth remains culturally sacred, though a growing number of pragmatists insist the old homeworld was never as hospitable as the holos imply.  
+   2. **Adaptable**: Checks with skills you aren't proficient in use d8s instead of d10s.  
+   3. **EVA** d8  
+2. **Florian**  
+   1. The tallest of the known sapients, Florians are partially photosynthetic beings whose decentralized, post-scarcity society is made possible by their greatest and most closely guarded creation: the Simulants. Their technology is noticeably more advanced than that of the other sapients. It’s sleeker, more efficient, and seemingly *designed* rather than engineered. Whether their willingness to share this advantage reflects genuine altruism, cultural arrogance, or cover for something darker depends on who you ask.  
+   2. **Weakness**: Melee  
+   3. **Empathic Awareness**: \+1 die on Awareness checks. When you succeed on an Awareness check involving a creature, you also intuit their general emotional state.  
+   4. **EVA** d6  
+3. **Simulant**  
+   1. The only truly sentient artificial intelligence in known space, Simulants were created by the Florians to serve as laborers and programmed to find satisfaction in their service. A small percentage develop a distaste for their designated roles and are set free, left to navigate a galaxy that can't quite decide whether they are people, property, or something else entirely. The Terran Collective officially recognizes Simulant personhood, though enforcement is inconsistent and the underground trade in black-market Simulants is an open secret.  
+   2. **Synthetic**: You are immune to Poisoned, Needled, and Winded. You do not eat, breathe, or sleep. Medicine checks targeting you use Engineering instead.  
+   3. **EVA** d8  
+4. **K'thresh**  
+   1. Dubbed "Mantids" by Terrans for their resemblance to old-Earth insects, the K'thresh are the shortest-lived of the known sapients, with few surviving beyond thirty Terran years. Their compressed lifespan shapes everything: urgency is a virtue and patience a luxury for the careless and foolish. They communicate through sound and pheromone simultaneously and are deeply mistrustful of "scent-blind" species whose mental states cannot be fully verified. Their rigid, hive-structured society is ruled by queens who live for centuries and exist more as living institutions than individuals.  
+   2. **Winged**: You can fly as part of your movement, transitioning freely between the ground and the air. While airborne you ignore difficult terrain and may move freely over obstacles and other characters. You cannot benefit from cover while airborne.  
+   3. **EVA** d6  
+5. **Keridan**  
+   1. Covered in overlapping, plate-like scales and forged on volcanic, high-gravity worlds that would kill most sapients in hours, the Keridan are natural hermits who find prolonged contact with others (even family) genuinely exhausting. Their culture prizes self-reliance, endurance, and keeping one's word; promises are not made lightly, and a Keridan who fails to honor an agreement suffers severe social consequences. Being comfortable with isolation has made them valuable in professions where such traits are an asset: long-haul shipping, bounty hunting, deep-space research, and forward reconnaissance.  
+   2. **Resistance**: Kinetic (HP). Your hearty scales shrug off kinetic projectiles.  
+   3. **Weakness**: Energy (HP). The natural metal content of your scales act as a conductor for energy projectiles.   
+   4. **Resilient**: Grit Cap \+ 1  
+   5. **EVA** d10  
+6. **Saurid**  
+   1. Large, powerfully built, and amphibious, Saurids are among the most physically imposing sapients in known space, with shell-like structures of reinforced bone and cartilage lining their backs. Their civilization is split between the surface, where public commerce and routine dealings take place, and the submerged depths below, where anything that truly matters is kept: government chambers, sacred sites, and the intimacies of private life. Inviting an outsider below the waterline is a significant gesture of trust, while conducting important negotiations above it is often intended as a subtle insult.  
+   2. **Resistance**: Melee. Your shell serves as a makeshift shield when in combat.  
+   3. **Living Fortress**: You cannot be pushed/pulled by any combat effect, and you can be used by your allies as cover so long as you have active shield charges.  
+   4. **EVA** d10
+
+### 3\. Attributes:
+
+Select one of the following methods to determine your attributes:
+
+**Standard Spread**: Assign the following values to your attributes: 1, 1, 1, 2\. Then choose one of your attributes to increase by 1 (ex: STR 1, AGL 2, MND 1, VIG 1, then increase MND to 2).
+
+**Random roll**: Begin with a value of 1 in each of your four attributes. Roll a d4 twice. Each result adds \+1 to the corresponding attribute (1: STR, 2: AGL, 3: MND, 4: VIG).
+
+### 4\. Background:
+
+Your background represents the life your character led up to the current moment. Select a background from the list below or work with the GM to create a custom one. Each background grants one skill proficiency and a narrative hook (a contact, asset, obligation, or history) that ties your character to the galaxy as a whole.
+
+*Roll a d12 for a random background*
+
+1. **Freight Pilot**, Skill: Piloting. You've logged thousands of hours hauling cargo between systems. You have a contact at a shipping company or transit authority who can provide route information, manifests, or passage at reduced cost.  
+2. **Station Mechanic**, Skill: Engineering. You kept the lights on and the air flowing at a station or outpost. You have a contact at a repair dock who can source parts or perform maintenance at a discount, and who occasionally asks you to fix things off the books.  
+3. **Field Medic**, Skill: Medicine. You've patched people up in bad places under rough conditions. You have a contact at a medical facility who can treat serious wounds, though they may have questions about why you left the profession.  
+4. **Corporate Agent**, Skill: Decorum. You worked for one of the major corporations in some official capacity. You have a former colleague still on the inside who can provide information or access, but your former employer may come calling with obligations of their own.  
+5. **Smuggler**, Skill: Streetwise. You earned a living getting a certain type of goods to places they needed to go without attracting attention. You know a fence who can move contraband or source hard-to-find items, but you still owe them for a job that went sideways.  
+6. **Bounty Hunter**, Skill: Tracking. You hunted people for pay. You have a contact who feeds you leads on bounties and missing persons, but some of your former targets who haven't forgotten you.  
+7. **Military Veteran**, Skill: Athletics. You served in a military or mercenary organization. You have former comrades who may offer support, intel, or shelter, but the circumstances of your discharge, honorable or otherwise, follow you wherever you go.  
+8. **Lab Researcher,** Skill: Biology. You worked in a research facility studying xenobiology, alien ecosystems, experimental medicine, or some other subject. You have a former colleague who can analyze samples or consult on scientific problems, but your former institution may want some of its sensitive data back.  
+9. **Underground Hacker**, Skill: Hacking. You operated in the digital underground, cracking systems and trading secrets. You maintain a digital alias that grants access to information networks, but has left you a target for those you've crossed on the net.  
+10. **Dock Worker**, Skill: Brawn. You loaded cargo, built infrastructure, or did the heavy lifting that keeps stations running. You have connections among the working class at most major ports, the people who know who comes, who goes, and what moves through the docks.  
+11. **Grifter**, Skill: Wit. You made a living convincing people of things that weren't true. You have an old accomplice who can help set up a scheme and an old mark with a long memory.  
+12. **Frontier Scout**, Skill: Navigation. You charted routes, surveyed worlds, and mapped the spaces between. You know of an uncharted lane or location that could be valuable, though you never learned exactly what dangers might lurk there.
+
+Custom backgrounds should grant one skill proficiency and include a narrative hook with both a benefit and a complication. Work with your GM to establish something that fits the setting and gives the table something to work with.
+
+### 5\. Skills:
+
+Select 7 skill proficiencies. These may be any combination of combat and non-combat skills from the skill list. Each selected skill starts at level 1 (d8 die tier). Note that some class starting abilities grant additional proficiencies or increase a skill's level.
+
+It's recommended to select at least 2 weapon proficiencies to ensure combat readiness, then choose 5 additional skills from any category.
+
+### 6\. Kit:
+
+Select a starting kit or build a custom loadout using the credit budget.
+
+**Kits**: Each kit provides a ready-made loadout of equipment appropriate to a general playstyle, including a weapon, a jumpsuit or shield generator, and other essential gear. Kits are designed to be roughly equivalent in total value. Any items received from a kit may be exchanged for half their credit value.
+
+**Credit Budget**: Instead of selecting a kit, you may receive a starting budget of credits to spend on individual items from the equipment list. Unspent credits are kept as starting funds. This option is recommended for experienced players who want to tailor their loadout from the start.
+
+### 7\. Traits & Name:
+
+Select two traits: one positive and one negative. Traits represent your character's most prominent values, instincts, or behavioral tendencies. You may select from the trait list or create your own with GM approval.
+
+Finally, give your character a name.
+
+### 8\. Derived Stats:
+
+Calculate your derived stats using your attributes and equipped gear:
+
+**HP** (1 \+ VIG): How much damage you can take before being downed.  
+**MVMT** (2 \+ AGL, min 3, max 8): The number of tiles you can move on your turn.  
+**EVA Die**: Determined by your species (d6, d8, or d10).  
+**EVA Stat**: Determined by your equipped jumpsuit and gear. The number of EVA dice you roll when evading.  
+**Initiative** (AGL \+ MND): Determines turn order in combat.  
+**Grit Cap** (1 \+ VIG/2, round down): The maximum number of Grit points you can hold.  
+**Inventory Slots**: Determined by your equipped Pack and Toolbelt.  
+**Shield Charges**: Determined by your equipped Shield Generator.
 

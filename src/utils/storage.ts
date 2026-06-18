@@ -45,11 +45,32 @@ export function saveCharacter(character: Character): void {
   saveRoster(roster);
 }
 
+function migrateCharacterData(raw: Character): Character {
+  const char = { ...raw };
+  let migrated = false;
+
+  if ((char.species as string) === 'Mantid') {
+    char.species = "K'thresh";
+    migrated = true;
+  }
+  if (!Array.isArray(char.traits)) {
+    char.traits = [];
+    migrated = true;
+  }
+  if (char.background === undefined) {
+    char.background = '';
+    migrated = true;
+  }
+
+  if (migrated) saveCharacter(char);
+  return char;
+}
+
 export function loadCharacterById(id: string): Character | null {
   const raw = localStorage.getItem(CHAR_PREFIX + id);
   if (!raw) return null;
   try {
-    return JSON.parse(raw) as Character;
+    return migrateCharacterData(JSON.parse(raw) as Character);
   } catch {
     return null;
   }
@@ -64,7 +85,7 @@ export function migrateFromLegacy(): Character | null {
   const raw = localStorage.getItem(LEGACY_KEY);
   if (!raw) return null;
   try {
-    const char = JSON.parse(raw) as Character;
+    const char = migrateCharacterData(JSON.parse(raw) as Character);
     saveCharacter(char);
     setActiveId(char.id);
     localStorage.removeItem(LEGACY_KEY);
@@ -95,7 +116,7 @@ export function importCharacter(file: File): Promise<Character> {
           reject(new Error('Invalid character file'));
           return;
         }
-        resolve(char);
+        resolve(migrateCharacterData(char));
       } catch {
         reject(new Error('Failed to parse character file'));
       }

@@ -2,6 +2,7 @@ import { useState, useRef, type ReactNode } from 'react';
 import { TabBar, type TabId } from './TabBar';
 import { Modal } from './shared/Modal';
 import { CharacterRoster } from './CharacterRoster';
+import { CharacterWizard } from './wizard/CharacterWizard';
 import type { Character, RosterEntry } from '../types/character';
 import { exportCharacter, importCharacter } from '../utils/storage';
 
@@ -13,12 +14,14 @@ interface ShellProps {
   onSwitch: (id: string) => void;
   onCreate: () => void;
   onDelete: (id: string) => void;
+  onWizardComplete: (char: Character) => void;
 }
 
-export function Shell({ renderPanel, character, onImport, roster, onSwitch, onCreate, onDelete }: ShellProps) {
+export function Shell({ renderPanel, character, onImport, roster, onSwitch, onCreate, onDelete, onWizardComplete }: ShellProps) {
   const [activeTab, setActiveTab] = useState<TabId>('combat');
   const [showMenu, setShowMenu] = useState(false);
   const [showRoster, setShowRoster] = useState(false);
+  const [showWizard, setShowWizard] = useState(false);
   const [importError, setImportError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -70,8 +73,14 @@ export function Shell({ renderPanel, character, onImport, roster, onSwitch, onCr
         roster={roster}
         activeId={character.id}
         onSwitch={onSwitch}
-        onCreate={onCreate}
+        onCreate={() => { setShowRoster(false); setShowWizard(true); }}
         onDelete={onDelete}
+      />
+
+      <CharacterWizard
+        open={showWizard}
+        onClose={() => setShowWizard(false)}
+        onComplete={(char) => { onWizardComplete(char); setShowWizard(false); }}
       />
 
       <Modal open={showMenu} onClose={() => { setShowMenu(false); setImportError(null); }} title="System Menu">
@@ -103,14 +112,21 @@ export function Shell({ renderPanel, character, onImport, roster, onSwitch, onCr
           <div className="border-t border-crt-border pt-2 mt-3">
             <button
               type="button"
-              onClick={() => { onCreate(); setShowMenu(false); }}
+              onClick={() => { setShowWizard(true); setShowMenu(false); }}
               className="w-full py-2.5 text-base text-crt-amber border border-crt-border active:bg-crt-panel-light text-left px-3"
             >
               New Character
             </button>
+            <button
+              type="button"
+              onClick={() => { onCreate(); setShowMenu(false); }}
+              className="w-full py-2.5 text-sm text-crt-text-dim border border-crt-border active:bg-crt-panel-light text-left px-3 mt-1"
+            >
+              Quick Create (Blank)
+            </button>
           </div>
           <div className="text-xs text-crt-text-dim text-center pt-2">
-            Terra Null Character Terminal v0.4
+            Terra Null Character Terminal v0.5
           </div>
         </div>
       </Modal>
