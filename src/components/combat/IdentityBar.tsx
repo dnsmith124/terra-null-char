@@ -30,7 +30,7 @@ export function IdentityBar({ character, update, applyClass }: CharacterProps) {
           placeholder="CHARACTER NAME"
           className="w-full bg-transparent border-b-2 border-crt-amber px-1 py-1 text-xl text-crt-amber-bright crt-glow uppercase tracking-wider placeholder:text-crt-amber-dim focus:outline-none"
         />
-        <div className="grid grid-cols-4 gap-2">
+        <div className="grid grid-cols-2 gap-2">
           <div>
             <label className="text-xs text-crt-text-dim uppercase block">Species</label>
             <select
