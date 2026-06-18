@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  --font-mono: 'Share Tech Mono', ui-monospace, monospace;
+
+  --color-crt-bg: #0a0a0a;
+  --color-crt-panel: #111111;
+  --color-crt-panel-light: #1a1a1a;
+  --color-crt-border: #333333;
+  --color-crt-border-light: #444444;
+  --color-crt-amber: #FFB000;
+  --color-crt-amber-dim: #996a00;
+  --color-crt-amber-bright: #FFD666;
+  --color-crt-green: #39FF14;
+  --color-crt-green-dim: #1a8a0a;
+  --color-crt-red: #FF3333;
+  --color-crt-red-dim: #991f1f;
+  --color-crt-text: #ccaa77;
+  --color-crt-text-dim: #665533;
+  --color-crt-text-bright: #ffeedd;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-mono);
+  background: var(--color-crt-bg);
+  color: var(--color-crt-amber);
+  overflow: hidden;
+}
+
+input, select, textarea, button {
+  font-family: inherit;
+  color: inherit;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-crt-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-crt-border);
+  border-radius: 3px;
+}
+
+.crt-glow {
+  text-shadow: 0 0 4px rgba(255, 176, 0, 0.4), 0 0 8px rgba(255, 176, 0, 0.1);
+}
+
+.crt-glow-green {
+  text-shadow: 0 0 4px rgba(57, 255, 20, 0.4), 0 0 8px rgba(57, 255, 20, 0.1);
+}
+
+.crt-scanlines {
+  position: relative;
+}
+
+.crt-scanlines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    transparent 0px,
+    transparent 2px,
+    rgba(0, 0, 0, 0.08) 2px,
+    rgba(0, 0, 0, 0.08) 4px
+  );
+  pointer-events: none;
+  z-index: 50;
+}
+
+@keyframes flicker {
+  0%, 97%, 100% { opacity: 1; }
+  98% { opacity: 0.95; }
+  99% { opacity: 0.98; }
+}
+
+.crt-flicker {
+  animation: flicker 4s infinite;
+}
